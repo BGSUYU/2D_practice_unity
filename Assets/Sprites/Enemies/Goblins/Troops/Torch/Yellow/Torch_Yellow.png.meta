@@ -1,0 +1,951 @@
+fileFormatVersion: 2
+guid: CixK4y3/Vi7trBOMtl/X29cdOKu3jO2G/jmeRfrZv6TdlmQ3PZyLFd8=
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 15
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  webStreaming: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    maxPlaceholderSize: 32
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    maxPlaceholderSize: 32
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    maxPlaceholderSize: 32
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Torch_Yellow_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 534dad3a20f6b4d3ab69f0cf9d6c695d
+      internalID: -8539660893331045543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 733e9d863cd9040b7804977f203ce3b5
+      internalID: 563455427626420738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 553f410dfc40f478a8a92be8f09da013
+      internalID: -985952002924066054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25f2eab07a56b403583292460adaa7d1
+      internalID: -2604424291600493200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_4
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae8338141a36241d5a8b3da73b9a04bc
+      internalID: 9133772042838789785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_5
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 826392e82ebf944608b21c8da1de15a4
+      internalID: 4125732075108373231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_6
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb7ad0463aee7482e921ae08f2616d49
+      internalID: 630957095615218658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b02ac4f37ce684f99ae79409e681605d
+      internalID: 1922073080981638341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_8
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b2d3843e836b4604a68aedef7de84c5
+      internalID: 5080681028956044341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_9
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bfd41b2050e540a38c357e575db6aa1
+      internalID: 6158080401596670990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_10
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75f14f2d8df164c5bbc05db713d83c27
+      internalID: 6991610960930032427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_11
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad0d4db58a47248ffb792c67b56b394c
+      internalID: -6544773096341544082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_12
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a95b490bf55034b13b5f03368cb2cc22
+      internalID: 2321408640201443680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0584659e67194d78b757deb0bf851c1
+      internalID: -5086464827826924230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_14
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f86b2ed1c7bf048e4a26c2cd9200fbad
+      internalID: -61340256591446857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_15
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7b57fdfa271448088ee22079f0a68d8
+      internalID: -2763290231725701477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_16
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4e1d2eb06d1f43eeac1c47521393ddc
+      internalID: -9050948885146434323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_17
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e58fcd33037a9425db5475afe07c8ae7
+      internalID: 6887175331571527200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_18
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 973c4d2ec146d405093b1678216d3d4e
+      internalID: 3980509180046900381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 106e02326c9a64556a9cd173204e0a15
+      internalID: 7502017373034172888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_20
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f43928c1c1f3d4d88934f0c055e18789
+      internalID: 322632620141090512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_21
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1740ee4417cc346b8a0322fdb450b416
+      internalID: 1614435981804525083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_22
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eacfea370d25543779ef447e3dc28b71
+      internalID: 4784567624715413625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_23
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89b5d8c2dcb914120a32be3e3eef2932
+      internalID: -2361405475753512219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_24
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 317cab114415f446a8225a88d9740392
+      internalID: -2032171729900293729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1a0a331865c543a089d55e7b2bf4f0d
+      internalID: -796221509304355803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_26
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c8f5d849a4ad4d7082b55aaeec6920a
+      internalID: 4773179332221295035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8d7119ea204445449f452b87f2f71ba
+      internalID: 4213725094475612251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_28
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9588aba0be28747b6ba5d02bd0591b1e
+      internalID: 7016780646541543974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_29
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a1ff757334754329895d837038aea37
+      internalID: 5998561000539982538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Yellow_30
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0414dbd12d53f496b8bb67b032d1a85a
+      internalID: 613420728322998149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Torch_Yellow_0: -8539660893331045543
+      Torch_Yellow_1: 563455427626420738
+      Torch_Yellow_10: 6991610960930032427
+      Torch_Yellow_100: -2431430397724789852
+      Torch_Yellow_101: -7144783585862164383
+      Torch_Yellow_102: -8799478359620856002
+      Torch_Yellow_103: 9039219490963413655
+      Torch_Yellow_104: 6186073087805094675
+      Torch_Yellow_105: -188986311716199487
+      Torch_Yellow_106: -1023529899775154828
+      Torch_Yellow_107: -2101409142925137838
+      Torch_Yellow_108: 4586353648854723490
+      Torch_Yellow_109: 3909280301608339732
+      Torch_Yellow_11: -6544773096341544082
+      Torch_Yellow_110: -7620285543541297541
+      Torch_Yellow_111: 1039543133514098324
+      Torch_Yellow_112: -2925010406653936931
+      Torch_Yellow_113: -4278935295365635097
+      Torch_Yellow_114: -6424370504327468702
+      Torch_Yellow_115: -8215185198370587559
+      Torch_Yellow_116: -366367796882122395
+      Torch_Yellow_117: 3681663391397967412
+      Torch_Yellow_118: -8564339612362516210
+      Torch_Yellow_119: -6994207177081558525
+      Torch_Yellow_12: 2321408640201443680
+      Torch_Yellow_120: 7233885392788087315
+      Torch_Yellow_121: -6484118206925552540
+      Torch_Yellow_122: 6072945453655732738
+      Torch_Yellow_123: -6799328942706046553
+      Torch_Yellow_124: -976923390021339539
+      Torch_Yellow_125: 5745161088320363144
+      Torch_Yellow_126: -4493375844386391437
+      Torch_Yellow_127: -7553641217617890959
+      Torch_Yellow_128: 3626974773932188617
+      Torch_Yellow_129: -2986265508831796044
+      Torch_Yellow_13: -5086464827826924230
+      Torch_Yellow_130: -4941525700679007991
+      Torch_Yellow_131: 9144992921368671976
+      Torch_Yellow_132: -2869831316173542666
+      Torch_Yellow_133: -8846595448485678054
+      Torch_Yellow_134: 7009367808091667666
+      Torch_Yellow_135: 3387589152652122141
+      Torch_Yellow_136: 676526057640528304
+      Torch_Yellow_137: 2973904720275254326
+      Torch_Yellow_138: -3173053090121695350
+      Torch_Yellow_139: -3875711173219038791
+      Torch_Yellow_14: -61340256591446857
+      Torch_Yellow_140: 3975558168400348651
+      Torch_Yellow_141: -3085526954581077531
+      Torch_Yellow_142: -2946659140431929392
+      Torch_Yellow_143: -1528351382758271411
+      Torch_Yellow_144: -2813813165838424486
+      Torch_Yellow_145: 5003271677778426852
+      Torch_Yellow_146: -1677725836310146854
+      Torch_Yellow_147: -2982791765094283604
+      Torch_Yellow_148: -5624861913139613027
+      Torch_Yellow_149: -2148866455202695241
+      Torch_Yellow_15: -2763290231725701477
+      Torch_Yellow_150: -2136638094716869390
+      Torch_Yellow_151: 2672161116172288811
+      Torch_Yellow_152: -6804900315852688009
+      Torch_Yellow_153: -8530872942754040411
+      Torch_Yellow_154: -6992605049325938410
+      Torch_Yellow_155: 5859472370677665897
+      Torch_Yellow_156: 3987759580991576767
+      Torch_Yellow_157: 5050269585161451420
+      Torch_Yellow_158: 979662102274702791
+      Torch_Yellow_159: -558997949094596067
+      Torch_Yellow_16: -9050948885146434323
+      Torch_Yellow_160: 6055507407122092823
+      Torch_Yellow_161: -4347901066787127359
+      Torch_Yellow_162: 79146794411674826
+      Torch_Yellow_163: 7437547627796943169
+      Torch_Yellow_164: 9222756980708998483
+      Torch_Yellow_165: -5578505227746605119
+      Torch_Yellow_166: 6065461882887658892
+      Torch_Yellow_167: 1870632091208005670
+      Torch_Yellow_168: -4171041625332765618
+      Torch_Yellow_17: 6887175331571527200
+      Torch_Yellow_18: 3980509180046900381
+      Torch_Yellow_19: 7502017373034172888
+      Torch_Yellow_2: -985952002924066054
+      Torch_Yellow_20: 322632620141090512
+      Torch_Yellow_21: 1614435981804525083
+      Torch_Yellow_22: 4784567624715413625
+      Torch_Yellow_23: -2361405475753512219
+      Torch_Yellow_24: -2032171729900293729
+      Torch_Yellow_25: -796221509304355803
+      Torch_Yellow_26: 4773179332221295035
+      Torch_Yellow_27: 4213725094475612251
+      Torch_Yellow_28: 7016780646541543974
+      Torch_Yellow_29: 5998561000539982538
+      Torch_Yellow_3: -2604424291600493200
+      Torch_Yellow_30: 613420728322998149
+      Torch_Yellow_31: -5441471747405405376
+      Torch_Yellow_32: -6723176798526768439
+      Torch_Yellow_33: -7823187598382806627
+      Torch_Yellow_34: 8441835799091914112
+      Torch_Yellow_35: 2130637048413429788
+      Torch_Yellow_36: -7244046262069615877
+      Torch_Yellow_37: 8396202952622200539
+      Torch_Yellow_38: -4834993467194653130
+      Torch_Yellow_39: 6887385893953438451
+      Torch_Yellow_4: 9133772042838789785
+      Torch_Yellow_40: 4421535925558449134
+      Torch_Yellow_41: -7280567796994967589
+      Torch_Yellow_42: -9192838056216749133
+      Torch_Yellow_43: -5806384652685931818
+      Torch_Yellow_44: 1720207570421767894
+      Torch_Yellow_45: 3559279334178587652
+      Torch_Yellow_46: -3997629401904365846
+      Torch_Yellow_47: 6703593877149987831
+      Torch_Yellow_48: -3330284978177556721
+      Torch_Yellow_49: 3928022094998831715
+      Torch_Yellow_5: 4125732075108373231
+      Torch_Yellow_50: 2891237003319464899
+      Torch_Yellow_51: -3889980505732520281
+      Torch_Yellow_52: -4304249197664083639
+      Torch_Yellow_53: 5708017795137736398
+      Torch_Yellow_54: -1572588741846810967
+      Torch_Yellow_55: -1244909208718613507
+      Torch_Yellow_56: -2449116737489643018
+      Torch_Yellow_57: -1753715013458402410
+      Torch_Yellow_58: -4608706630313849521
+      Torch_Yellow_59: 1470976531880488671
+      Torch_Yellow_6: 630957095615218658
+      Torch_Yellow_60: 3975015430468516095
+      Torch_Yellow_61: -7840178199865999606
+      Torch_Yellow_62: -7870895320595352446
+      Torch_Yellow_63: -6898224693520626797
+      Torch_Yellow_64: 1899550495606760030
+      Torch_Yellow_65: -9146131558740291633
+      Torch_Yellow_66: -460093915821168391
+      Torch_Yellow_67: -1953770000340913854
+      Torch_Yellow_68: 2948751851012238757
+      Torch_Yellow_69: 2562894302425193719
+      Torch_Yellow_7: 1922073080981638341
+      Torch_Yellow_70: -4833878148851661378
+      Torch_Yellow_71: -2579527529166299134
+      Torch_Yellow_72: 2569287687815643512
+      Torch_Yellow_73: -7861681753709583666
+      Torch_Yellow_74: 4066255340798633454
+      Torch_Yellow_75: 1126661690031164508
+      Torch_Yellow_76: 4418917026416567328
+      Torch_Yellow_77: 8284565663506227430
+      Torch_Yellow_78: -8333485461535920518
+      Torch_Yellow_79: 1864634465879883641
+      Torch_Yellow_8: 5080681028956044341
+      Torch_Yellow_80: -1738736123551182512
+      Torch_Yellow_81: 1150819731832278560
+      Torch_Yellow_82: -2230701526684071330
+      Torch_Yellow_83: 2818130849880582547
+      Torch_Yellow_84: -1454860472136981300
+      Torch_Yellow_85: -6102599983285584726
+      Torch_Yellow_86: 200188492682386084
+      Torch_Yellow_87: 1199931094642166402
+      Torch_Yellow_88: 1577913605680387102
+      Torch_Yellow_89: -3108497670502505649
+      Torch_Yellow_9: 6158080401596670990
+      Torch_Yellow_90: -3382955066744807642
+      Torch_Yellow_91: -5579985561455624375
+      Torch_Yellow_92: 6316562027241896700
+      Torch_Yellow_93: 9120239331553536267
+      Torch_Yellow_94: 7202425538594587675
+      Torch_Yellow_95: 8311678032303170496
+      Torch_Yellow_96: -7399638254703971073
+      Torch_Yellow_97: -5543134326564553755
+      Torch_Yellow_98: 6341033442334297786
+      Torch_Yellow_99: -2032090979210529196
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

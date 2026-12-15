@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: Tree2_3_1
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 5935007574483215328, guid: 510d49de21c6c4e93988278f7de88498, type: 3}
+  - {fileID: 1710294800627885897, guid: 510d49de21c6c4e93988278f7de88498, type: 3}
+  - {fileID: 2747695525909194557, guid: 510d49de21c6c4e93988278f7de88498, type: 3}
+  - {fileID: 1660032989158345305, guid: 510d49de21c6c4e93988278f7de88498, type: 3}
+  - {fileID: 1753427827119264237, guid: 510d49de21c6c4e93988278f7de88498, type: 3}
+  - {fileID: -8958069992936594285, guid: 510d49de21c6c4e93988278f7de88498, type: 3}
+  - {fileID: -6378922462170112133, guid: 510d49de21c6c4e93988278f7de88498, type: 3}
+  - {fileID: 6037354161153027073, guid: 510d49de21c6c4e93988278f7de88498, type: 3}
+  m_MinSpeed: 5
+  m_MaxSpeed: 5
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

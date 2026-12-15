@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: Water Foam_2_1
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 1541773420, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: 830749309, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: -510934682, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: -1016927122, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: -1015291722, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: 812879030, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: -1556479233, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: -1175810109, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: 1346799356, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: 1003703975, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: 1560825127, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: 1531874134, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: -295959956, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: 1601596790, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: 1579126863, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  - {fileID: -1038578481, guid: 8d778fe60b15e4271a85cd5858c3cfe5, type: 3}
+  m_MinSpeed: 5
+  m_MaxSpeed: 5
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

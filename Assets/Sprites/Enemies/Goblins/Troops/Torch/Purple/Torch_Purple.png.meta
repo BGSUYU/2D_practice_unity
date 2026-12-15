@@ -1,0 +1,951 @@
+fileFormatVersion: 2
+guid: CX4Y5i+qAS9EKjOD8NpjTuBWWysTKGCnHjRb+T9uCBiVNQYyQ9DbYok=
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 15
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  webStreaming: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    maxPlaceholderSize: 32
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    maxPlaceholderSize: 32
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    maxPlaceholderSize: 32
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Torch_Purple_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeb67c87a885d42e6b3a397ab2cdabcc
+      internalID: 8777388641641696378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bc6d385dc684469bb742c449bf15eb4
+      internalID: 7289106625145917395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 635cca158b9d74c18943b29aba23ceaa
+      internalID: 6563495107105060230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52af953653d094baaa6308bac37c6b70
+      internalID: -2718780732279233981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_4
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e139af6a71b14c0b94bf1bc69b60cb1
+      internalID: -3563705805885922832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_5
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 265b03a31edb94efe95a6c86f917000d
+      internalID: 8757872799773580616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_6
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f41c13cbdea5745c686b703c621e83ef
+      internalID: 6806364753432413300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de885ecae5f8448bd974eddcaca80201
+      internalID: -8676763838232251490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_8
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87fe280b350c0438882db8edea515333
+      internalID: 6587575489424863480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_9
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfc9999cdb97f4572bd43fc65d91757a
+      internalID: -4649307110469801079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_10
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f2e157f518df401ab00ba99e885e7e5
+      internalID: -5350870462702088880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_11
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7b96c84dd4194643ab6797f4b3f7cf8
+      internalID: -743100397886644504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_12
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0037f83f3e24e45eda0f49b8683482e1
+      internalID: 6366584411652875701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 663ba9b61738e442ab0af7d93071b349
+      internalID: 6650235719180979789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_14
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a822379894fb41a5b6d5be9a6457dc9
+      internalID: -2292804030775991083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_15
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aab51ffc1fbf84ed4afc14050e87c6ad
+      internalID: 8444722779903732438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_16
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41110da8f30d641c4978c159c29895af
+      internalID: 5308740645727054198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_17
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22eb2eb4c436c4954ae18a4735f6a168
+      internalID: -8175694481049523811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_18
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63cf04bb9141b49b1bb1de79a42444f4
+      internalID: -5552232036246018689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4425ee87fe64f457793649d0dda40fdb
+      internalID: -7214844403715748582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_20
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44fabb40a5fb14e95bc45b6cbd611eed
+      internalID: 4338798451457133823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_21
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c38bca3736d6e444abbe281a334b9f59
+      internalID: 157586050839780054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_22
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f970cac3883fa41dc8e310c2f1e10ecc
+      internalID: 3963220145696015614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_23
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 527d9cb58e1cd465bb148352413d8326
+      internalID: -7369646498216302835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_24
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa6d12335467c454fa9e3f228493ed7d
+      internalID: -308179443233466684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2589e03234dcd45db93e0b9c072a8662
+      internalID: -8912942771199552999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_26
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0acb62cc66ef142409cba0a1cec1a1b6
+      internalID: 829214079118854761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 893e9ad23b895474aa734ff5b2c96b68
+      internalID: 6587287232380290893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_28
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86e66d7c9c8d0447599d998ce31af130
+      internalID: -3613194450452872922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_29
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f028960405b24154b8265c33ec00a55
+      internalID: 4254220321314900722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Purple_30
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 875d50ab6c9b0412c9e1754eeb14a9ce
+      internalID: -3636304627072001104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Torch_Purple_0: 8777388641641696378
+      Torch_Purple_1: 7289106625145917395
+      Torch_Purple_10: -5350870462702088880
+      Torch_Purple_100: -7048677148002378895
+      Torch_Purple_101: 806854906764831695
+      Torch_Purple_102: 2473744809292352954
+      Torch_Purple_103: 3478895677223506843
+      Torch_Purple_104: 1034124005894958901
+      Torch_Purple_105: 6442687849114479791
+      Torch_Purple_106: 6358748427391963682
+      Torch_Purple_107: 7623109988348490587
+      Torch_Purple_108: 86673229205226799
+      Torch_Purple_109: 5652772781070925010
+      Torch_Purple_11: -743100397886644504
+      Torch_Purple_110: -7357362670709036278
+      Torch_Purple_111: 7956208100816559138
+      Torch_Purple_112: -2256198851238250709
+      Torch_Purple_113: -2431129015837912700
+      Torch_Purple_114: 6077308298757717550
+      Torch_Purple_115: -7854855429761423393
+      Torch_Purple_116: 1087010347414950148
+      Torch_Purple_117: -5396556643197414055
+      Torch_Purple_118: -1094193067472990793
+      Torch_Purple_119: 6805706374327608454
+      Torch_Purple_12: 6366584411652875701
+      Torch_Purple_120: 694626100645541273
+      Torch_Purple_121: -4585559027094099739
+      Torch_Purple_122: 5585933828885740267
+      Torch_Purple_123: -1901988244593017381
+      Torch_Purple_124: 8409400293967271110
+      Torch_Purple_125: 5776776536426461753
+      Torch_Purple_126: 6712244725966761559
+      Torch_Purple_127: -8198712203375688796
+      Torch_Purple_128: -6789137022528522597
+      Torch_Purple_129: 2983883063068959490
+      Torch_Purple_13: 6650235719180979789
+      Torch_Purple_130: -5349694923956326511
+      Torch_Purple_131: -1192881700739191934
+      Torch_Purple_132: -456286129585072927
+      Torch_Purple_133: 2837509065850426284
+      Torch_Purple_134: 4317569954320334725
+      Torch_Purple_135: 1386553326088232212
+      Torch_Purple_136: -3348250961420470760
+      Torch_Purple_137: 2140318729727626253
+      Torch_Purple_138: 6565952784719638354
+      Torch_Purple_139: -7131214983801486105
+      Torch_Purple_14: -2292804030775991083
+      Torch_Purple_140: 6133833177403015155
+      Torch_Purple_141: 7514105706733902501
+      Torch_Purple_142: -6892669613887013943
+      Torch_Purple_143: 6812056423777094968
+      Torch_Purple_144: -7197251566974383321
+      Torch_Purple_145: 3791012204697987971
+      Torch_Purple_146: 4486016068496231236
+      Torch_Purple_147: -2576701934836749405
+      Torch_Purple_148: 2179081242940557424
+      Torch_Purple_149: -890470044473567731
+      Torch_Purple_15: 8444722779903732438
+      Torch_Purple_150: 1435466873276388928
+      Torch_Purple_151: 5973678217844596049
+      Torch_Purple_152: 3533155002882460133
+      Torch_Purple_153: 2332469492880330235
+      Torch_Purple_154: -3922978614819423956
+      Torch_Purple_155: 4130528135341154600
+      Torch_Purple_156: -949926376115143334
+      Torch_Purple_157: 2394713570555091255
+      Torch_Purple_158: 1877487244844066593
+      Torch_Purple_159: 7750276828869425766
+      Torch_Purple_16: 5308740645727054198
+      Torch_Purple_160: -6216125122950934308
+      Torch_Purple_161: -281162372018649927
+      Torch_Purple_162: 4440095073198912135
+      Torch_Purple_163: 2385826583015952461
+      Torch_Purple_164: 5214301441990373103
+      Torch_Purple_165: -6352006115831631893
+      Torch_Purple_166: -8784580097286417223
+      Torch_Purple_167: 7510863864424226277
+      Torch_Purple_168: 8650120318714685966
+      Torch_Purple_17: -8175694481049523811
+      Torch_Purple_18: -5552232036246018689
+      Torch_Purple_19: -7214844403715748582
+      Torch_Purple_2: 6563495107105060230
+      Torch_Purple_20: 4338798451457133823
+      Torch_Purple_21: 157586050839780054
+      Torch_Purple_22: 3963220145696015614
+      Torch_Purple_23: -7369646498216302835
+      Torch_Purple_24: -308179443233466684
+      Torch_Purple_25: -8912942771199552999
+      Torch_Purple_26: 829214079118854761
+      Torch_Purple_27: 6587287232380290893
+      Torch_Purple_28: -3613194450452872922
+      Torch_Purple_29: 4254220321314900722
+      Torch_Purple_3: -2718780732279233981
+      Torch_Purple_30: -3636304627072001104
+      Torch_Purple_31: 2526182072521003030
+      Torch_Purple_32: -534309051310876368
+      Torch_Purple_33: -1031857605635688553
+      Torch_Purple_34: -4039123883211088733
+      Torch_Purple_35: -204375668282837498
+      Torch_Purple_36: -806418910718427689
+      Torch_Purple_37: 6971597377520573325
+      Torch_Purple_38: -5806124124225188590
+      Torch_Purple_39: -6786669139989514500
+      Torch_Purple_4: -3563705805885922832
+      Torch_Purple_40: 9139717770830630858
+      Torch_Purple_41: 6472037063354771283
+      Torch_Purple_42: -5201262000825232503
+      Torch_Purple_43: -8884292802392011540
+      Torch_Purple_44: -5376117467778600094
+      Torch_Purple_45: 5630286481573221149
+      Torch_Purple_46: 8373742750572626711
+      Torch_Purple_47: 4524142071194896893
+      Torch_Purple_48: 7231459763197342479
+      Torch_Purple_49: -1882189263611289453
+      Torch_Purple_5: 8757872799773580616
+      Torch_Purple_50: 8937611363904212237
+      Torch_Purple_51: -4167974887603447450
+      Torch_Purple_52: 4147723058122188050
+      Torch_Purple_53: 4539507612114334818
+      Torch_Purple_54: 3769643294560197153
+      Torch_Purple_55: 904309756318845567
+      Torch_Purple_56: -3179630900763951533
+      Torch_Purple_57: 8122145324355914720
+      Torch_Purple_58: 5771819029894492542
+      Torch_Purple_59: 2966182216872429557
+      Torch_Purple_6: 6806364753432413300
+      Torch_Purple_60: -3159153860480877542
+      Torch_Purple_61: 7800583797527961178
+      Torch_Purple_62: -5569173360199599610
+      Torch_Purple_63: -5690465260101204808
+      Torch_Purple_64: 1073706693892016841
+      Torch_Purple_65: -4964974728139563750
+      Torch_Purple_66: -3785200113508070910
+      Torch_Purple_67: -697494652585742524
+      Torch_Purple_68: -5442006533641337661
+      Torch_Purple_69: -1025322795725769496
+      Torch_Purple_7: -8676763838232251490
+      Torch_Purple_70: -3255691038874216582
+      Torch_Purple_71: 3955675992198382607
+      Torch_Purple_72: -3196865167981344529
+      Torch_Purple_73: 2529677035573766443
+      Torch_Purple_74: -5139444600743104429
+      Torch_Purple_75: 3496994037831882724
+      Torch_Purple_76: -6878647181514887593
+      Torch_Purple_77: -974979234520249078
+      Torch_Purple_78: -2734881706731399625
+      Torch_Purple_79: 2461313823721877748
+      Torch_Purple_8: 6587575489424863480
+      Torch_Purple_80: -519242161454746318
+      Torch_Purple_81: -3965489772812965245
+      Torch_Purple_82: 380698475252893126
+      Torch_Purple_83: 8884886581585342266
+      Torch_Purple_84: -6880009049438973281
+      Torch_Purple_85: -9022268731566978257
+      Torch_Purple_86: 5346233744503186843
+      Torch_Purple_87: -9217295729843320634
+      Torch_Purple_88: 92444664951166673
+      Torch_Purple_89: -4844446021082496382
+      Torch_Purple_9: -4649307110469801079
+      Torch_Purple_90: -4068100747955731781
+      Torch_Purple_91: 6003252181495531112
+      Torch_Purple_92: 427371541521440016
+      Torch_Purple_93: -8994114618117384523
+      Torch_Purple_94: -5875471993504381927
+      Torch_Purple_95: 5873625058031096874
+      Torch_Purple_96: -994394534768047352
+      Torch_Purple_97: -7229632609415879175
+      Torch_Purple_98: -2380077125153361657
+      Torch_Purple_99: 7899196196414910634
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
