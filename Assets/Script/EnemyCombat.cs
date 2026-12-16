@@ -40,4 +40,17 @@ public class EnemyCombat : MonoBehaviour
     }
 
     #endregion
+
+    private void OnDrawGizmosSelected()
+    {
+        if (AttackPoint == null)
+        {
+            return;
+        }
+
+        Color previousColor = Gizmos.color;
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(AttackPoint.position, WeaponRange);
+        Gizmos.color = previousColor;
+    }
 }

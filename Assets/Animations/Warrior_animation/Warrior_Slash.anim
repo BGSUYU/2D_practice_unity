@@ -22,18 +22,18 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: -3464697531994304634, guid: f1868a1a6e89a4e17953b9c751e04083, type: 3}
-    - time: 0.25
+    - time: 0.15
       value: {fileID: 8738852634765236386, guid: f1868a1a6e89a4e17953b9c751e04083, type: 3}
-    - time: 0.5
+    - time: 0.3
       value: {fileID: 1435813858662126931, guid: f1868a1a6e89a4e17953b9c751e04083, type: 3}
-    - time: 0.75
+    - time: 0.45
       value: {fileID: 2647078634671427691, guid: f1868a1a6e89a4e17953b9c751e04083, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 4
+  m_SampleRate: 6.6666665
   m_WrapMode: 1
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -59,7 +59,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1
+    m_StopTime: 0.6
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -83,7 +83,21 @@ AnimationClip:
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
-  m_Events: []
+  m_Events:
+  - time: 0.3
+    functionName: DealDamage
+    data:
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.6
+    functionName: FinishAttack
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   m_Intervals: []
   m_ACLContext:
     ACLCompressionLevel: 0

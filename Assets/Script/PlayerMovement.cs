@@ -12,7 +12,7 @@ using UnityEngine;
 /// 操作：
 ///   方向键 / W A S D  四方向移动
 /// </summary>
-[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Rigidbody2D), typeof(PlayerCombat))]
 public class PlayerMovement : MonoBehaviour
 {
     #region Inspector 参数
@@ -44,6 +44,7 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody2D body;
     private SpriteRenderer spriteRenderer;
+    private PlayerCombat playerCombat;
     private bool isknockback;
     private Coroutine knockbackRoutine;
 
@@ -63,6 +64,7 @@ public class PlayerMovement : MonoBehaviour
     {
         body = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        playerCombat = GetComponent<PlayerCombat>();
         if (animator == null)
         {
             animator = GetComponent<Animator>();
@@ -83,6 +85,14 @@ public class PlayerMovement : MonoBehaviour
         // 在编辑器里刚挂载脚本时自动补全引用
         body = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+    }
+
+    private void Update()
+    {
+        if (!isknockback && Input.GetButtonDown("Slash"))
+        {
+            playerCombat.Attack();
+        }
     }
 
     private void FixedUpdate()
@@ -188,6 +198,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         facing = input.x > 0f ? 1f : -1f;
+        playerCombat.FaceAttackPoint(facing);
         if (spriteRenderer != null)
         {
             spriteRenderer.flipX = facing < 0f;

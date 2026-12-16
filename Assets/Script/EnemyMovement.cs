@@ -15,11 +15,12 @@ public class EnemyMovement : MonoBehaviour
 
     #region Private Runtime Variables
 
-    private enum EnemyState
+    public enum EnemyState
     {
         Idle,
         Chasing,
-        Attacking
+        Attacking,
+        Knockback
     }
 
     private static readonly int IsIdle = Animator.StringToHash("isIdle");
@@ -48,6 +49,11 @@ public class EnemyMovement : MonoBehaviour
 
     private void Update()
     {
+        if (enemystate == EnemyState.Knockback)
+        {
+            return;
+        }
+
         CheckForPlayer();
         if (enemystate == EnemyState.Chasing)
         {
@@ -139,15 +145,15 @@ public class EnemyMovement : MonoBehaviour
         transform.localScale = scale;
     }
 
-    private void ChangeState(EnemyState nextState)
+    public void ChangeState(EnemyState nextState)
     {
         enemystate = nextState;
-        if (enemystate != EnemyState.Chasing)
+        if (enemystate != EnemyState.Chasing && enemystate != EnemyState.Knockback)
         {
             rb.velocity = Vector2.zero;
         }
 
-        animator.SetBool(IsIdle, enemystate == EnemyState.Idle);
+        animator.SetBool(IsIdle, enemystate == EnemyState.Idle || enemystate == EnemyState.Knockback);
         animator.SetBool(IsChasing, enemystate == EnemyState.Chasing);
         animator.SetBool(IsAttacking, enemystate == EnemyState.Attacking);
     }
