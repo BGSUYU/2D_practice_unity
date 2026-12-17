@@ -1,14 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(Animator), typeof(StatsManager))]
 public class PlayerCombat : MonoBehaviour
 {
-    [Min(0f)] public float cooldown = 2f;
     public Transform AttackPoint;
-    [Min(0f)] public float WeaponRange = 1f;
     public LayerMask EnemyLayer;
-    [Min(0)] public int damage = 1;
 
     private static readonly int IsAttacking = Animator.StringToHash("isAttacking");
     private Animator animator;
@@ -32,7 +29,7 @@ public class PlayerCombat : MonoBehaviour
         }
 
         animator.SetBool(IsAttacking, true);
-        Timer = cooldown;
+        Timer = StatsManager.Instance.attackCooldown;
     }
 
     public void FinishAttack()
@@ -47,7 +44,8 @@ public class PlayerCombat : MonoBehaviour
             return;
         }
 
-        Collider2D[] enemies = Physics2D.OverlapCircleAll(AttackPoint.position, WeaponRange, EnemyLayer);
+        StatsManager stats = StatsManager.Instance;
+        Collider2D[] enemies = Physics2D.OverlapCircleAll(AttackPoint.position, stats.weaponRange, EnemyLayer);
         var damagedEnemies = new HashSet<EnemyHealth>();
         foreach (Collider2D enemy in enemies)
         {
@@ -60,7 +58,7 @@ public class PlayerCombat : MonoBehaviour
                     knockback.ApplyKnockback(transform);
                 }
 
-                health.ChangeHealth(-damage);
+                health.ChangeHealth(-stats.damage);
             }
         }
     }
@@ -79,14 +77,14 @@ public class PlayerCombat : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        if (AttackPoint == null)
+        if (AttackPoint == null || !TryGetComponent(out StatsManager stats))
         {
             return;
         }
 
         Color previousColor = Gizmos.color;
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(AttackPoint.position, WeaponRange);
+        Gizmos.DrawWireSphere(AttackPoint.position, stats.weaponRange);
         Gizmos.color = previousColor;
     }
 }

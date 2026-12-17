@@ -12,29 +12,10 @@ using UnityEngine;
 /// 操作：
 ///   方向键 / W A S D  四方向移动
 /// </summary>
-[RequireComponent(typeof(Rigidbody2D), typeof(PlayerCombat))]
+[RequireComponent(typeof(Rigidbody2D), typeof(PlayerCombat), typeof(StatsManager))]
 public class PlayerMovement : MonoBehaviour
 {
     #region Inspector 参数
-
-    [Header("移动")]
-    [Tooltip("移动最大速度（单位/秒）")]
-    public float moveSpeed = 5f;
-
-    [Tooltip("起步加速度（单位/秒²），越大越跟手")]
-    public float acceleration = 60f;
-
-    [Tooltip("松开按键后的减速度（单位/秒²），越大停得越快")]
-    public float deceleration = 80f;
-
-    [Tooltip("俯视模式：关闭刚体重力，让角色在平面上自由移动")]
-    public bool disableGravity = true;
-
-    [Tooltip("斜向移动时保持与单方向相同的速度（推荐开启，否则斜向会更快）")]
-    public bool normalizeDiagonal = true;
-
-    [Header("受击")]
-    [Min(0f)] public float knockbackDuration = 0.25f;
 
     [Header("动画")]
     [Tooltip("动画控制器，播放待机 / 跑步动画；默认取同物体上的组件")]
@@ -70,14 +51,16 @@ public class PlayerMovement : MonoBehaviour
             animator = GetComponent<Animator>();
         }
 
-        // 俯视模式没有重力，否则角色会一直往下掉
-        if (disableGravity)
+        // 2D 角色不需要旋转，避免刚体被撞歪
+        body.freezeRotation = true;
+    }
+
+    private void Start()
+    {
+        if (StatsManager.Instance.disableGravity)
         {
             body.gravityScale = 0f;
         }
-
-        // 2D 角色不需要旋转，避免刚体被撞歪
-        body.freezeRotation = true;
     }
 
     private void Reset()
@@ -103,6 +86,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         float dt = Time.fixedDeltaTime;
+        StatsManager stats = StatsManager.Instance;
 
         // ---- 第 1 步：读四方向输入 ----
         // Horizontal 是左右（A/D、←/→），Vertical 是上下（W/S、↑/↓）
@@ -111,16 +95,16 @@ public class PlayerMovement : MonoBehaviour
             Input.GetAxis("Vertical"));
 
         // 同时按住两个方向时做归一化，保证斜向不比直向快
-        if (input.sqrMagnitude > 1f && normalizeDiagonal)
+        if (input.sqrMagnitude > 1f && stats.normalizeDiagonal)
         {
             input = input.normalized;
         }
 
         // ---- 第 2 步：用加速度 / 减速度推动角色 ----
         bool hasInput = input.sqrMagnitude > 0.0001f;
-        float currentAcceleration = hasInput ? acceleration : deceleration;
+        float currentAcceleration = hasInput ? stats.acceleration : stats.deceleration;
 
-        Vector2 targetVelocity = input * moveSpeed;
+        Vector2 targetVelocity = input * stats.moveSpeed;
         Vector2 velocity = Vector2.MoveTowards(body.velocity, targetVelocity, currentAcceleration * dt);
         body.velocity = velocity;
 
@@ -172,7 +156,7 @@ public class PlayerMovement : MonoBehaviour
 
     private System.Collections.IEnumerator RecoverFromKnockback()
     {
-        yield return new WaitForSeconds(knockbackDuration);
+        yield return new WaitForSeconds(StatsManager.Instance.knockbackDuration);
         body.velocity = Vector2.zero;
         isknockback = false;
         knockbackRoutine = null;
