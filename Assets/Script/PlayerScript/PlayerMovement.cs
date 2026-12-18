@@ -72,9 +72,18 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         if (!isknockback && Input.GetButtonDown("Slash"))
         {
             playerCombat.Attack();
+            if (playerCombat.IsAttacking)
+            {
+                body.velocity = Vector2.zero;
+            }
         }
     }
 
@@ -82,6 +91,18 @@ public class PlayerMovement : MonoBehaviour
     {
         if (isknockback)
         {
+            return;
+        }
+
+        if (playerCombat != null && playerCombat.IsAttacking)
+        {
+            body.velocity = Vector2.zero;
+            if (animator != null)
+            {
+                animator.SetFloat("Horizontal", 0f);
+                animator.SetFloat("Vertical", 0f);
+            }
+
             return;
         }
 

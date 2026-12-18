@@ -7,11 +7,13 @@ public class PlayerCombat : MonoBehaviour
     public Transform AttackPoint;
     public LayerMask EnemyLayer;
 
-    private static readonly int IsAttacking = Animator.StringToHash("isAttacking");
+    private static readonly int IsAttackingHash = Animator.StringToHash("isAttacking");
     private Animator animator;
     private float Timer;
 
-    private void Start()
+    public bool IsAttacking => animator != null && animator.GetBool(IsAttackingHash);
+
+    private void Awake()
     {
         animator = GetComponent<Animator>();
     }
@@ -23,18 +25,18 @@ public class PlayerCombat : MonoBehaviour
 
     public void Attack()
     {
-        if (Timer > 0f || animator.GetBool(IsAttacking))
+        if (Timer > 0f || animator.GetBool(IsAttackingHash))
         {
             return;
         }
 
-        animator.SetBool(IsAttacking, true);
+        animator.SetBool(IsAttackingHash, true);
         Timer = StatsManager.Instance.attackCooldown;
     }
 
     public void FinishAttack()
     {
-        animator.SetBool(IsAttacking, false);
+        animator.SetBool(IsAttackingHash, false);
     }
 
     public void DealDamage()
