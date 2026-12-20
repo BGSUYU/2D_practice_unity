@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Combat_Damage1
   m_EditorClassIdentifier: 
   skillName: Damage1
-  maxUpgradeCount: 5
+  maxUpgradeCount: 1
   skillPointCost: 1
   icon: {fileID: 21300000, guid: ee8f215b2d915423880341e393c1de7e, type: 3}

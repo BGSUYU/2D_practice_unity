@@ -1,9 +1,14 @@
 using System.Collections.Generic;
+using System;
 using TMPro;
 using UnityEngine;
 
 public class SkillTreeManager : MonoBehaviour
 {
+    public static SkillTreeManager Instance { get; private set; }
+
+    private static object openMenuOwner;
+
     [Header("Skill Points")]
     [Min(0)] public int skillPoints = 10;
     public TMP_Text skillPointText;
@@ -16,8 +21,34 @@ public class SkillTreeManager : MonoBehaviour
     private bool skillTreeOpen;
     private float timeScaleBeforeOpening = 1f;
 
+    public bool IsOpen => skillTreeOpen;
+
+    public static bool TryAcquireMenu(object requester)
+    {
+        if (openMenuOwner != null && !ReferenceEquals(openMenuOwner, requester))
+        {
+            return false;
+        }
+
+        openMenuOwner = requester;
+        return true;
+    }
+
+    public static void ReleaseMenu(object requester)
+    {
+        if (ReferenceEquals(openMenuOwner, requester))
+        {
+            openMenuOwner = null;
+        }
+    }
+
     private void Awake()
     {
+        if (Instance == null || Instance == this)
+        {
+            Instance = this;
+        }
+
         if (skillCanvasGroup == null)
         {
             Canvas skillCanvas = GetComponentInParent<Canvas>();
@@ -61,6 +92,11 @@ public class SkillTreeManager : MonoBehaviour
         UpdateSkillPointUI();
     }
 
+    private void OnEnable()
+    {
+        ExpManager.LevelUpCompleted += HandlePlayerLeveledUp;
+    }
+
     private void Start()
     {
         SetSkillTreeOpen(false);
@@ -76,17 +112,32 @@ public class SkillTreeManager : MonoBehaviour
 
     public void SetSkillTreeOpen(bool open)
     {
-        if (open && !skillTreeOpen)
+        if (open)
         {
-            timeScaleBeforeOpening = Time.timeScale;
-            Time.timeScale = 0f;
+            if (!skillTreeOpen)
+            {
+                if (!TryAcquireMenu(this))
+                {
+                    return;
+                }
+
+                timeScaleBeforeOpening = Time.timeScale;
+                Time.timeScale = 0f;
+            }
+
+            skillTreeOpen = true;
         }
-        else if (!open && skillTreeOpen)
+        else
         {
-            Time.timeScale = timeScaleBeforeOpening;
+            if (skillTreeOpen)
+            {
+                ReleaseMenu(this);
+                Time.timeScale = timeScaleBeforeOpening;
+            }
+
+            skillTreeOpen = false;
         }
 
-        skillTreeOpen = open;
         if (skillCanvasGroup == null)
         {
             return;
@@ -126,21 +177,65 @@ public class SkillTreeManager : MonoBehaviour
         }
 
         skillPoints -= cost;
+        if (IsHealthSkill(slot.skillData))
+        {
+            IncreaseMaximumHealth(1);
+        }
+
         UpdateSkillPointUI();
         UnlockAvailableSlots();
+    }
+
+    public bool IsSkillPurchased(string skillName)
+    {
+        if (string.IsNullOrEmpty(skillName))
+        {
+            return false;
+        }
+
+        for (int i = 0; i < skillSlots.Count; i++)
+        {
+            SkillSlot slot = skillSlots[i];
+            if (slot != null && slot.skillData != null && slot.CurrentUpgradeCount > 0 &&
+                string.Equals(slot.skillData.skillName, skillName, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void AddSkillPoints(int amount)
+    {
+        if (amount <= 0)
+        {
+            return;
+        }
+
+        skillPoints += amount;
+        UpdateSkillPointUI();
     }
 
     public void ResetAllSkills()
     {
         int refundedPoints = 0;
+        int healthUpgradesToRemove = 0;
         for (int i = 0; i < skillSlots.Count; i++)
         {
-            if (skillSlots[i] != null)
+            SkillSlot slot = skillSlots[i];
+            if (slot != null)
             {
-                refundedPoints += skillSlots[i].Lock();
+                if (slot.skillData != null && IsHealthSkill(slot.skillData))
+                {
+                    healthUpgradesToRemove += slot.CurrentUpgradeCount;
+                }
+
+                refundedPoints += slot.Lock();
             }
         }
 
+        IncreaseMaximumHealth(-healthUpgradesToRemove);
         UnlockAvailableSlots();
         skillPoints += refundedPoints;
         UpdateSkillPointUI();
@@ -160,10 +255,39 @@ public class SkillTreeManager : MonoBehaviour
 
     private void OnDisable()
     {
+        ExpManager.LevelUpCompleted -= HandlePlayerLeveledUp;
+
         if (skillTreeOpen)
         {
             SetSkillTreeOpen(false);
         }
+
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+    private void HandlePlayerLeveledUp(int newLevel)
+    {
+        AddSkillPoints(1);
+    }
+
+    private static bool IsHealthSkill(SkillSO skillData)
+    {
+        return skillData != null && !string.IsNullOrEmpty(skillData.skillName) &&
+               skillData.skillName.StartsWith("Health", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static void IncreaseMaximumHealth(int amount)
+    {
+        StatsManager stats = StatsManager.Instance;
+        if (stats == null || amount == 0)
+        {
+            return;
+        }
+
+        stats.AdjustMaxHealth(amount);
     }
 
     private void FindSkillPointText()

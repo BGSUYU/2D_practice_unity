@@ -1,9 +1,12 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class ExpManager : MonoBehaviour
 {
+    public static event Action<int> LevelUpCompleted;
+
     [Header("Experience")]
     [Min(1)] public int level = 1;
     [Min(0)] public int currentExp;
@@ -58,6 +61,7 @@ public class ExpManager : MonoBehaviour
         currentExp -= expToLevel;
         level++;
         expToLevel = Mathf.Max(1, Mathf.CeilToInt(expToLevel * expGrowthMultiplier));
+        LevelUpCompleted?.Invoke(level);
     }
 
     public void UpdateUI()

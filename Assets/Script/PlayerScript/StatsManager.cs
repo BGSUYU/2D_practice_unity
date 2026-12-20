@@ -1,9 +1,12 @@
+using System;
 using UnityEngine;
 
 [DisallowMultipleComponent]
 public class StatsManager : MonoBehaviour
 {
     public static StatsManager Instance { get; private set; }
+
+    public event Action HealthChanged;
 
     [Header("Health")]
     [Min(1)] public int maxHealth = 20;
@@ -55,6 +58,18 @@ public class StatsManager : MonoBehaviour
         {
             Instance = null;
         }
+    }
+
+    public void AdjustMaxHealth(int amount)
+    {
+        if (amount == 0)
+        {
+            return;
+        }
+
+        maxHealth = Mathf.Max(1, maxHealth + amount);
+        currentHealth = Mathf.Min(currentHealth, maxHealth);
+        HealthChanged?.Invoke();
     }
 
 }

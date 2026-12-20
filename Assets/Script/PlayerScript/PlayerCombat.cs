@@ -25,6 +25,12 @@ public class PlayerCombat : MonoBehaviour
 
     public void Attack()
     {
+        SkillTreeManager skillTreeManager = SkillTreeManager.Instance;
+        if (skillTreeManager == null || !skillTreeManager.IsSkillPurchased("Damage1"))
+        {
+            return;
+        }
+
         if (Timer > 0f || animator.GetBool(IsAttackingHash))
         {
             return;

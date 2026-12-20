@@ -14,6 +14,8 @@ public class StatsUI : MonoBehaviour
     private bool statsOpen;
     private float timeScaleBeforeOpening = 1f;
 
+    public bool IsOpen => statsOpen;
+
     private void Start()
     {
         if (statsCanvas != null)
@@ -46,17 +48,32 @@ public class StatsUI : MonoBehaviour
 
     private void SetOpen(bool open)
     {
-        if (open && !statsOpen)
+        if (open)
         {
-            timeScaleBeforeOpening = Time.timeScale;
-            Time.timeScale = 0f;
+            if (!statsOpen)
+            {
+                if (!SkillTreeManager.TryAcquireMenu(this))
+                {
+                    return;
+                }
+
+                timeScaleBeforeOpening = Time.timeScale;
+                Time.timeScale = 0f;
+            }
+
+            statsOpen = true;
         }
-        else if (!open && statsOpen)
+        else
         {
-            Time.timeScale = timeScaleBeforeOpening;
+            if (statsOpen)
+            {
+                SkillTreeManager.ReleaseMenu(this);
+                Time.timeScale = timeScaleBeforeOpening;
+            }
+
+            statsOpen = false;
         }
 
-        statsOpen = open;
         if (statsCanvas != null)
         {
             statsCanvas.alpha = open ? 1f : 0f;
