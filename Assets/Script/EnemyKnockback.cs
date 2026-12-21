@@ -21,6 +21,11 @@ public class EnemyKnockback : MonoBehaviour
 
     public void ApplyKnockback(Transform attacker)
     {
+        ApplyKnockback(attacker, knockbackForce);
+    }
+
+    public void ApplyKnockback(Transform attacker, float force)
+    {
         if (!isActiveAndEnabled || attacker == null || enemyMovement == null)
         {
             return;
@@ -39,7 +44,7 @@ public class EnemyKnockback : MonoBehaviour
             direction = transform.right;
         }
 
-        rb.velocity = direction.normalized * knockbackForce;
+        rb.velocity = direction.normalized * Mathf.Max(0f, force);
         knockbackRoutine = StartCoroutine(RecoverFromKnockback());
     }
 

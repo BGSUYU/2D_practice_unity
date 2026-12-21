@@ -21,6 +21,10 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("动画控制器，播放待机 / 跑步动画；默认取同物体上的组件")]
     public Animator animator;
 
+    [Header("弓箭")]
+    [SerializeField] private Arrow arrowPrefab;
+    [SerializeField] private Transform arrowSpawnPoint;
+
     #endregion
 
     private Rigidbody2D body;
@@ -77,6 +81,11 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
+        if (!isknockback && Input.GetButtonDown("Shoot"))
+        {
+            ShootArrow();
+        }
+
         if (!isknockback && Input.GetButtonDown("Slash"))
         {
             playerCombat.Attack();
@@ -85,6 +94,21 @@ public class PlayerMovement : MonoBehaviour
                 body.velocity = Vector2.zero;
             }
         }
+    }
+
+    private void ShootArrow()
+    {
+        if (arrowPrefab == null)
+        {
+            return;
+        }
+
+        Vector3 spawnPosition = arrowSpawnPoint != null
+            ? arrowSpawnPoint.position
+            : transform.position;
+
+        Arrow arrow = Instantiate(arrowPrefab, spawnPosition, Quaternion.identity);
+        arrow.Launch(new Vector2(facing, 0f));
     }
 
     private void FixedUpdate()
