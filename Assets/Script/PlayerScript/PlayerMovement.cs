@@ -13,6 +13,7 @@ using UnityEngine;
 ///   方向键 / W A S D  四方向移动
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D), typeof(PlayerCombat), typeof(StatsManager))]
+[RequireComponent(typeof(PlayerBow))]
 public class PlayerMovement : MonoBehaviour
 {
     #region Inspector 参数
@@ -26,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D body;
     private SpriteRenderer spriteRenderer;
     private PlayerCombat playerCombat;
+    private PlayerBow playerBow;
     private bool isknockback;
     private Coroutine knockbackRoutine;
 
@@ -48,6 +50,7 @@ public class PlayerMovement : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         playerCombat = GetComponent<PlayerCombat>();
+        playerBow = GetComponent<PlayerBow>();
         if (animator == null)
         {
             animator = GetComponent<Animator>();
@@ -96,7 +99,8 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        if (playerCombat != null && playerCombat.IsAttacking)
+        if ((playerCombat != null && playerCombat.IsAttacking) ||
+            (playerBow != null && playerBow.IsShooting))
         {
             body.velocity = Vector2.zero;
             if (animator != null)
