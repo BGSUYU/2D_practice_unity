@@ -10,65 +10,40 @@ public class Arrow : MonoBehaviour
     [SerializeField, Min(0f)] private float rotationSpeed = 720f;
     [SerializeField, Min(0f)] private float disappearTime = 5f;
 
-    [Header("Hit")]
-    [SerializeField, Min(0)] private int damage = 1;
-    [SerializeField, Min(0f)] private float knockbackForce = 5f;
-    [SerializeField] private LayerMask enemyLayer = ~0;
-
-    [Header("Shooter")]
-    [SerializeField] private PlayerMovement playerMovement;
-
     private Rigidbody2D rb;
+    private Collider2D arrowCollider;
     private Vector2 direction;
     private float currentSpeed;
-    private bool hasHit;
-    private bool hasLaunched;
+    private PlayerBow shooter;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        arrowCollider = GetComponent<Collider2D>();
         rb.gravityScale = 0f;
     }
 
-    private void Start()
+    public void Launch(Vector2 launchDirection, PlayerBow arrowShooter)
     {
-        if (!hasLaunched)
-        {
-            if (playerMovement == null)
-            {
-                playerMovement = FindObjectOfType<PlayerMovement>();
-            }
-
-            Vector2 initialDirection = playerMovement != null
-                ? new Vector2(playerMovement.FacingDirection, 0f)
-                : (Vector2)transform.right;
-
-            Launch(initialDirection);
-        }
-    }
-
-    public void Launch(Vector2 launchDirection)
-    {
-        if (hasLaunched)
-        {
-            return;
-        }
-
         direction = launchDirection.sqrMagnitude < 0.0001f
             ? Vector2.right
             : launchDirection.normalized;
         currentSpeed = Mathf.Min(initialSpeed, maxSpeed);
-        hasLaunched = true;
+        shooter = arrowShooter;
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.angularVelocity = 0f;
+        rb.rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        if (arrowCollider != null)
+        {
+            arrowCollider.enabled = true;
+        }
+
         Destroy(gameObject, disappearTime);
     }
 
     private void FixedUpdate()
     {
-        if (!hasLaunched)
-        {
-            return;
-        }
-
         currentSpeed = Mathf.MoveTowards(
             currentSpeed,
             maxSpeed,
@@ -81,47 +56,60 @@ public class Arrow : MonoBehaviour
             rb.rotation,
             targetAngle,
             rotationSpeed * Time.fixedDeltaTime);
-
         rb.MoveRotation(nextAngle);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        TryHitEnemy(collision.gameObject);
+        if (collision == null)
+        {
+            return;
+        }
+
+        Vector2 impactPoint = collision.ClosestPoint(rb.position);
+        TryEmbed(collision, impactPoint);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        TryHitEnemy(collision.gameObject);
-    }
-
-    private void TryHitEnemy(GameObject hitObject)
-    {
-        if (hasHit || hitObject == null)
+        if (collision == null || collision.collider == null)
         {
             return;
         }
 
-        EnemyHealth enemyHealth = hitObject.GetComponentInParent<EnemyHealth>();
-        if (enemyHealth == null || !IsInEnemyLayer(enemyHealth.gameObject.layer))
+        Vector2 impactPoint = collision.contactCount > 0
+            ? collision.GetContact(0).point
+            : collision.collider.ClosestPoint(rb.position);
+        TryEmbed(collision.collider, impactPoint);
+    }
+
+    private void TryEmbed(Collider2D hitCollider, Vector2 impactPoint)
+    {
+        PlayerBow currentShooter = shooter;
+        if (currentShooter == null || !currentShooter.CanArrowHit(hitCollider, transform))
         {
             return;
         }
 
-        hasHit = true;
-
-        EnemyKnockback enemyKnockback = enemyHealth.GetComponent<EnemyKnockback>();
-        if (enemyKnockback != null)
-        {
-            enemyKnockback.ApplyKnockback(transform, knockbackForce);
-        }
-
-        enemyHealth.ChangeHealth(-damage);
-        Destroy(gameObject);
+        StickIntoCollider(hitCollider, impactPoint);
+        currentShooter.DealArrowDamage(hitCollider, transform);
     }
 
-    private bool IsInEnemyLayer(int layer)
+    private void StickIntoCollider(Collider2D hitCollider, Vector2 impactPoint)
     {
-        return enemyLayer.value == 0 || (enemyLayer.value & (1 << layer)) != 0;
+        rb.velocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        transform.SetPositionAndRotation(
+            new Vector3(impactPoint.x, impactPoint.y, transform.position.z),
+            Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg));
+        transform.SetParent(hitCollider.transform, true);
+
+        if (arrowCollider != null)
+        {
+            arrowCollider.enabled = false;
+        }
+
+        enabled = false;
     }
 }

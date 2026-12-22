@@ -4,10 +4,10 @@ using UnityEngine;
 /// 玩家角色移动脚本（俯视 2D 四方向移动）
 ///
 /// 玩家移动与受击行为：
-///   1. 读键盘输入，让角色朝四个方向移动
+///   1. 读取键盘输入，让角色朝四个方向移动
 ///   2. 把输入方向（Horizontal / Vertical）告诉 Animator，
 ///      由 Animator 里的过渡规则决定播放「待机」还是「跑步」动画
-///   3. 受击时暂时锁定输入，沿远离敌人的方向移动
+///   3. 受击时暂时锁定输入，并沿远离敌人的方向移动
 ///
 /// 操作：
 ///   方向键 / W A S D  四方向移动
@@ -21,10 +21,6 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("动画控制器，播放待机 / 跑步动画；默认取同物体上的组件")]
     public Animator animator;
 
-    [Header("弓箭")]
-    [SerializeField] private Arrow arrowPrefab;
-    [SerializeField] private Transform arrowSpawnPoint;
-
     #endregion
 
     private Rigidbody2D body;
@@ -34,7 +30,7 @@ public class PlayerMovement : MonoBehaviour
     private Coroutine knockbackRoutine;
 
     private float facing = 1f;      // 左右朝向：1 朝右，-1 朝左
-    private Vector2 moveDirection;  // 最近一次的有效移动方向
+    private Vector2 moveDirection = Vector2.right;  // 最近一次的有效移动方向
 
     /// <summary>当前左右朝向：1 向右，-1 向左</summary>
     public float FacingDirection => facing;
@@ -44,6 +40,8 @@ public class PlayerMovement : MonoBehaviour
 
     /// <summary>当前速度（供其他脚本读取）</summary>
     public Vector2 Velocity => body != null ? body.velocity : Vector2.zero;
+
+    public bool IsKnockback => isknockback;
 
     private void Awake()
     {
@@ -81,11 +79,6 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        if (!isknockback && Input.GetButtonDown("Shoot"))
-        {
-            ShootArrow();
-        }
-
         if (!isknockback && Input.GetButtonDown("Slash"))
         {
             playerCombat.Attack();
@@ -94,21 +87,6 @@ public class PlayerMovement : MonoBehaviour
                 body.velocity = Vector2.zero;
             }
         }
-    }
-
-    private void ShootArrow()
-    {
-        if (arrowPrefab == null)
-        {
-            return;
-        }
-
-        Vector3 spawnPosition = arrowSpawnPoint != null
-            ? arrowSpawnPoint.position
-            : transform.position;
-
-        Arrow arrow = Instantiate(arrowPrefab, spawnPosition, Quaternion.identity);
-        arrow.Launch(new Vector2(facing, 0f));
     }
 
     private void FixedUpdate()

@@ -7,7 +7,7 @@ public class EnemyKnockback : MonoBehaviour
     [Header("Knockback")]
     [Min(0f)] public float knockbackForce = 5f;
     [Min(0f)] public float knockbackTime = 0.2f;
-    [Min(0f)] public float StunTime = 0.5f;
+    [Min(0f)] public float stunTime = 0.5f;
 
     private Rigidbody2D rb;
     private EnemyMovement enemyMovement;
@@ -20,11 +20,6 @@ public class EnemyKnockback : MonoBehaviour
     }
 
     public void ApplyKnockback(Transform attacker)
-    {
-        ApplyKnockback(attacker, knockbackForce);
-    }
-
-    public void ApplyKnockback(Transform attacker, float force)
     {
         if (!isActiveAndEnabled || attacker == null || enemyMovement == null)
         {
@@ -44,16 +39,16 @@ public class EnemyKnockback : MonoBehaviour
             direction = transform.right;
         }
 
-        rb.velocity = direction.normalized * Mathf.Max(0f, force);
+        rb.velocity = direction.normalized * Mathf.Max(0f, knockbackForce);
         knockbackRoutine = StartCoroutine(RecoverFromKnockback());
     }
 
     private IEnumerator RecoverFromKnockback()
     {
-        yield return new WaitForSeconds(knockbackTime);
+        yield return new WaitForSeconds(Mathf.Max(0f, knockbackTime));
         rb.velocity = Vector2.zero;
 
-        yield return new WaitForSeconds(StunTime);
+        yield return new WaitForSeconds(Mathf.Max(0f, stunTime));
         enemyMovement.ChangeState(EnemyMovement.EnemyState.Idle);
         knockbackRoutine = null;
     }

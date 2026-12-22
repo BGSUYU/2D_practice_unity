@@ -11,7 +11,9 @@ public class PlayerCombat : MonoBehaviour
     private Animator animator;
     private float Timer;
 
-    public bool IsAttacking => animator != null && animator.GetBool(IsAttackingHash);
+    public bool IsAttacking => isActiveAndEnabled &&
+                               animator != null &&
+                               animator.GetBool(IsAttackingHash);
 
     private void Awake()
     {
@@ -25,6 +27,11 @@ public class PlayerCombat : MonoBehaviour
 
     public void Attack()
     {
+        if (!isActiveAndEnabled || animator == null)
+        {
+            return;
+        }
+
         SkillTreeManager skillTreeManager = SkillTreeManager.Instance;
         if (skillTreeManager == null || !skillTreeManager.IsSkillPurchased("Damage1"))
         {
@@ -42,12 +49,15 @@ public class PlayerCombat : MonoBehaviour
 
     public void FinishAttack()
     {
-        animator.SetBool(IsAttackingHash, false);
+        if (animator != null)
+        {
+            animator.SetBool(IsAttackingHash, false);
+        }
     }
 
     public void DealDamage()
     {
-        if (AttackPoint == null)
+        if (!isActiveAndEnabled || AttackPoint == null)
         {
             return;
         }
