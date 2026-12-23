@@ -92,6 +92,7 @@ public class StatsUI : MonoBehaviour
 
     public void UpdateStatsAll()
     {
+        ClearStatsSlots();
         UpdateDamage();
         UpdateSpeed();
         UpdateMaxHealth();
@@ -144,9 +145,22 @@ public class StatsUI : MonoBehaviour
         }
     }
 
+    private void ClearStatsSlots()
+    {
+        if (StatsSlots == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < StatsSlots.Count; i++)
+        {
+            SetSlotText(i, string.Empty);
+        }
+    }
+
     private void SetSlotText(int slotIndex, string value)
     {
-        if (StatsSlots == null || slotIndex >= StatsSlots.Count || StatsSlots[slotIndex] == null)
+        if (StatsSlots == null || slotIndex < 0 || slotIndex >= StatsSlots.Count || StatsSlots[slotIndex] == null)
         {
             return;
         }
