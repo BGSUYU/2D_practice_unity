@@ -19,6 +19,7 @@ public class StatsManager : MonoBehaviour
     public bool disableGravity = true;
     public bool normalizeDiagonal = true;
     [Min(0f)] public float knockbackDuration = 0.25f;
+    public float KnockbackDuration => knockbackDuration;
 
     [Header("Combat")]
     [Min(0f)] public float attackCooldown = 2f;

@@ -5,7 +5,7 @@ using UnityEngine;
 public class StatsUI : MonoBehaviour
 {
     [Header("Stats Slots")]
-    [Tooltip("Index 0 displays damage. Index 1 displays movement speed.")]
+    [Tooltip("Index 0 displays damage, index 1 speed, index 2 max health, index 3 knockback duration, and index 4 weapon range. Other slots stay empty.")]
     public List<GameObject> StatsSlots = new List<GameObject>();
 
     [Header("Stats Canvas")]
@@ -94,6 +94,9 @@ public class StatsUI : MonoBehaviour
     {
         UpdateDamage();
         UpdateSpeed();
+        UpdateMaxHealth();
+        UpdateKnockback();
+        UpdateWeaponRange();
     }
 
     public void UpdateDamage()
@@ -111,6 +114,33 @@ public class StatsUI : MonoBehaviour
         if (stats != null)
         {
             SetSlotText(1, "Speed: " + stats.moveSpeed);
+        }
+    }
+
+    public void UpdateMaxHealth()
+    {
+        StatsManager stats = StatsManager.Instance;
+        if (stats != null)
+        {
+            SetSlotText(2, "MaxHealth: " + stats.maxHealth);
+        }
+    }
+
+    public void UpdateKnockback()
+    {
+        StatsManager stats = StatsManager.Instance;
+        if (stats != null)
+        {
+            SetSlotText(3, $"Knockback: {stats.KnockbackDuration:0.##}s");
+        }
+    }
+
+    public void UpdateWeaponRange()
+    {
+        StatsManager stats = StatsManager.Instance;
+        if (stats != null)
+        {
+            SetSlotText(4, "Weapon_Range: " + stats.weaponRange);
         }
     }
 

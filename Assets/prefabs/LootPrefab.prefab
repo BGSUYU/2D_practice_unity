@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1106623505815603981}
   m_Layer: 0
   m_HasEditorInfo: 1
-  m_Name: Mushroom
+  m_Name: LootPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -74,7 +74,7 @@ MonoBehaviour:
   quantity: 2
   sr: {fileID: 7664335425639717230}
   anim: {fileID: 7049784805681584787}
-  ItemSO: {fileID: 11400000, guid: 09800db5f354a4305be05c22a978fa7c, type: 2}
+  ItemSO: {fileID: 0}
 --- !u!58 &1106623505815603981
 CircleCollider2D:
   m_ObjectHideFlags: 0
