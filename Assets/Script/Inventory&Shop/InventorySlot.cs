@@ -1,14 +1,17 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class InventorySlot : MonoBehaviour
+public class InventorySlot : MonoBehaviour, IPointerClickHandler
 {
     public ItemSO itemSO;
     public int quantity;
     
     public Image itemImage;
     public TMP_Text quantityText;
+
+    private InventoryManager inventoryManager;
 
     private void Awake()
     {
@@ -28,6 +31,19 @@ public class InventorySlot : MonoBehaviour
             {
                 quantityText = quantityTransform.GetComponent<TMP_Text>();
             }
+        }
+    }
+
+    private void Start()
+    {
+        inventoryManager = GetComponentInParent<InventoryManager>();
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Left && inventoryManager != null)
+        {
+            inventoryManager.useItem(this);
         }
     }
 

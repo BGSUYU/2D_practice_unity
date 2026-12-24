@@ -48,6 +48,16 @@ public class InventoryManager : MonoBehaviour
         Loot.OnItemLooted -= AddItem;
     }
 
+    public void useItem(InventorySlot slot)
+    {
+        if (slot == null || slot.itemSO == null || slot.quantity <= 0)
+        {
+            return;
+        }
+
+        Debug.Log("Trying use" + slot.itemSO.itemName);
+    }
+
     public void AddItem(ItemSO itemSO, int quantity)
     {
         if (itemSO == null || quantity <= 0)
