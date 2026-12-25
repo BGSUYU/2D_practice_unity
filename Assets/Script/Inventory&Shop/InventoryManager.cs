@@ -7,6 +7,8 @@ public class InventoryManager : MonoBehaviour
     public TMP_Text GoldText;
     public InventorySlot[] itemSlots;
 
+    private readonly UseItem itemEffects = new UseItem();
+
     private void EnsureSlots()
     {
         if (itemSlots == null || itemSlots.Length == 0)
@@ -55,7 +57,18 @@ public class InventoryManager : MonoBehaviour
             return;
         }
 
-        Debug.Log("Trying use" + slot.itemSO.itemName);
+        if (!itemEffects.ApplyItemEffects(slot.itemSO))
+        {
+            return;
+        }
+
+        slot.quantity--;
+        if (slot.quantity == 0)
+        {
+            slot.itemSO = null;
+        }
+
+        slot.UpdateUI();
     }
 
     public void AddItem(ItemSO itemSO, int quantity)
@@ -79,32 +92,25 @@ public class InventoryManager : MonoBehaviour
             return;
         }
 
-        InventorySlot firstEmptySlot = null;
         foreach (InventorySlot slot in itemSlots)
         {
-            if (slot == null)
-            {
-                continue;
-            }
-
-            if (slot.itemSO == itemSO)
+            if (slot != null && slot.itemSO == itemSO)
             {
                 slot.quantity += quantity;
                 slot.UpdateUI();
                 return;
             }
-
-            if (firstEmptySlot == null && slot.itemSO == null)
-            {
-                firstEmptySlot = slot;
-            }
         }
 
-        if (firstEmptySlot != null)
+        foreach (InventorySlot slot in itemSlots)
         {
-            firstEmptySlot.itemSO = itemSO;
-            firstEmptySlot.quantity = quantity;
-            firstEmptySlot.UpdateUI();
+            if (slot != null && slot.itemSO == null)
+            {
+                slot.itemSO = itemSO;
+                slot.quantity = quantity;
+                slot.UpdateUI();
+                return;
+            }
         }
     }
 }

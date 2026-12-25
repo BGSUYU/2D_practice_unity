@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SkillTreeManager : MonoBehaviour
 {
@@ -18,6 +19,7 @@ public class SkillTreeManager : MonoBehaviour
     public KeyCode toggleSkillTreeKey = KeyCode.F;
 
     private readonly List<SkillSlot> skillSlots = new List<SkillSlot>();
+    private GraphicRaycaster skillRaycaster;
     private bool skillTreeOpen;
     private float timeScaleBeforeOpening = 1f;
 
@@ -49,6 +51,7 @@ public class SkillTreeManager : MonoBehaviour
             Instance = this;
         }
 
+        skillRaycaster = GetComponentInParent<GraphicRaycaster>();
         if (skillCanvasGroup == null)
         {
             Canvas skillCanvas = GetComponentInParent<Canvas>();
@@ -136,6 +139,11 @@ public class SkillTreeManager : MonoBehaviour
             }
 
             skillTreeOpen = false;
+        }
+
+        if (skillRaycaster != null)
+        {
+            skillRaycaster.enabled = open;
         }
 
         if (skillCanvasGroup == null)

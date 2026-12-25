@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(Animator), typeof(StatsManager))]
+[RequireComponent(typeof(Animator))]
 public class PlayerCombat : MonoBehaviour
 {
     public Transform AttackPoint;
@@ -27,7 +27,8 @@ public class PlayerCombat : MonoBehaviour
 
     public void Attack()
     {
-        if (!isActiveAndEnabled || animator == null)
+        StatsManager stats = StatsManager.Instance;
+        if (!isActiveAndEnabled || animator == null || stats == null)
         {
             return;
         }
@@ -44,7 +45,7 @@ public class PlayerCombat : MonoBehaviour
         }
 
         animator.SetBool(IsAttackingHash, true);
-        Timer = StatsManager.Instance.attackCooldown;
+        Timer = stats.attackCooldown;
     }
 
     public void FinishAttack()
@@ -57,12 +58,12 @@ public class PlayerCombat : MonoBehaviour
 
     public void DealDamage()
     {
-        if (!isActiveAndEnabled || AttackPoint == null)
+        StatsManager stats = StatsManager.Instance;
+        if (!isActiveAndEnabled || AttackPoint == null || stats == null)
         {
             return;
         }
 
-        StatsManager stats = StatsManager.Instance;
         Collider2D[] enemies = Physics2D.OverlapCircleAll(AttackPoint.position, stats.weaponRange, EnemyLayer);
         var damagedEnemies = new HashSet<EnemyHealth>();
         foreach (Collider2D enemy in enemies)
@@ -95,7 +96,20 @@ public class PlayerCombat : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        if (AttackPoint == null || !TryGetComponent(out StatsManager stats))
+        if (AttackPoint == null)
+        {
+            return;
+        }
+
+        StatsManager stats = StatsManager.Instance;
+        if (!Application.isPlaying)
+        {
+            // 编辑模式下单例尚未注册，忽略已禁用的旧组件。
+            stats = System.Array.Find(FindObjectsByType<StatsManager>(FindObjectsSortMode.None),
+                manager => manager.isActiveAndEnabled);
+        }
+
+        if (stats == null)
         {
             return;
         }

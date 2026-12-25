@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]
 [DisallowMultipleComponent]
 public class StatsManager : MonoBehaviour
 {
@@ -26,23 +27,17 @@ public class StatsManager : MonoBehaviour
     [Min(0f)] public float weaponRange = 1f;
     [Min(0)] public int damage = 1;
 
-    private void Awake()
+    public StatsUI statsUI;
+
+    private void OnEnable()
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);
+            Destroy(this);
             return;
         }
 
         Instance = this;
-    }
-
-    private void OnEnable()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
     }
 
     private void OnDisable()
@@ -53,12 +48,28 @@ public class StatsManager : MonoBehaviour
         }
     }
 
-    private void OnDestroy()
+    public void UpdateHealth(int amount)
     {
-        if (Instance == this)
+        int newHealth = (int)Math.Clamp((long)currentHealth + amount, 0, maxHealth);
+        if (newHealth == currentHealth)
         {
-            Instance = null;
+            return;
         }
+
+        currentHealth = newHealth;
+        HealthChanged?.Invoke();
+    }
+
+    public void UpdateSpeed(float amount)
+    {
+        moveSpeed = Mathf.Max(0f, moveSpeed + amount);
+        RefreshStatsUI();
+    }
+
+    public void UpdateDamage(int amount)
+    {
+        damage = Mathf.Max(0, damage + amount);
+        RefreshStatsUI();
     }
 
     public void AdjustMaxHealth(int amount)
@@ -71,6 +82,19 @@ public class StatsManager : MonoBehaviour
         maxHealth = Mathf.Max(1, maxHealth + amount);
         currentHealth = Mathf.Min(currentHealth, maxHealth);
         HealthChanged?.Invoke();
+        RefreshStatsUI();
     }
 
+    private void RefreshStatsUI()
+    {
+        if (statsUI == null)
+        {
+            statsUI = FindFirstObjectByType<StatsUI>(FindObjectsInactive.Include);
+        }
+
+        if (statsUI != null)
+        {
+            statsUI.UpdateStatsAll();
+        }
+    }
 }

@@ -12,8 +12,7 @@ using UnityEngine;
 /// 操作：
 ///   方向键 / W A S D  四方向移动
 /// </summary>
-[RequireComponent(typeof(Rigidbody2D), typeof(PlayerCombat), typeof(StatsManager))]
-[RequireComponent(typeof(PlayerBow))]
+[RequireComponent(typeof(Rigidbody2D), typeof(PlayerCombat), typeof(PlayerBow))]
 public class PlayerMovement : MonoBehaviour
 {
     #region Inspector 参数
@@ -62,7 +61,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        if (StatsManager.Instance.disableGravity)
+        StatsManager stats = StatsManager.Instance;
+        if (stats != null && stats.disableGravity)
         {
             body.gravityScale = 0f;
         }
@@ -99,7 +99,8 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        if ((playerCombat != null && playerCombat.IsAttacking) ||
+        StatsManager stats = StatsManager.Instance;
+        if (stats == null || (playerCombat != null && playerCombat.IsAttacking) ||
             (playerBow != null && playerBow.IsShooting))
         {
             body.velocity = Vector2.zero;
@@ -113,7 +114,6 @@ public class PlayerMovement : MonoBehaviour
         }
 
         float dt = Time.fixedDeltaTime;
-        StatsManager stats = StatsManager.Instance;
 
         // ---- 第 1 步：读四方向输入 ----
         // Horizontal 是左右（A/D、←/→），Vertical 是上下（W/S、↑/↓）
@@ -157,7 +157,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void Knockback(Transform enemy, float force)
     {
-        if (enemy == null)
+        StatsManager stats = StatsManager.Instance;
+        if (enemy == null || stats == null)
         {
             return;
         }
@@ -178,12 +179,12 @@ public class PlayerMovement : MonoBehaviour
             animator.SetFloat("Vertical", 0f);
         }
 
-        knockbackRoutine = StartCoroutine(RecoverFromKnockback());
+        knockbackRoutine = StartCoroutine(RecoverFromKnockback(stats.knockbackDuration));
     }
 
-    private System.Collections.IEnumerator RecoverFromKnockback()
+    private System.Collections.IEnumerator RecoverFromKnockback(float duration)
     {
-        yield return new WaitForSeconds(StatsManager.Instance.knockbackDuration);
+        yield return new WaitForSeconds(duration);
         body.velocity = Vector2.zero;
         isknockback = false;
         knockbackRoutine = null;

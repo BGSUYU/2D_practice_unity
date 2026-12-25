@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class StatsUI : MonoBehaviour
 {
@@ -11,10 +12,16 @@ public class StatsUI : MonoBehaviour
     [Header("Stats Canvas")]
     public CanvasGroup statsCanvas;
 
+    private GraphicRaycaster statsRaycaster;
     private bool statsOpen;
     private float timeScaleBeforeOpening = 1f;
 
     public bool IsOpen => statsOpen;
+
+    private void Awake()
+    {
+        statsRaycaster = GetComponentInParent<GraphicRaycaster>();
+    }
 
     private void Start()
     {
@@ -79,6 +86,11 @@ public class StatsUI : MonoBehaviour
             statsCanvas.alpha = open ? 1f : 0f;
             statsCanvas.interactable = open;
             statsCanvas.blocksRaycasts = open;
+        }
+
+        if (statsRaycaster != null)
+        {
+            statsRaycaster.enabled = open;
         }
     }
 

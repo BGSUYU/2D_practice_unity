@@ -41,10 +41,19 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Left && inventoryManager != null)
+        if (eventData.button != PointerEventData.InputButton.Left || inventoryManager == null ||
+            itemSO == null || quantity <= 0)
         {
-            inventoryManager.useItem(this);
+            return;
         }
+
+        StatsManager stats = StatsManager.Instance;
+        if (stats == null || (itemSO.HealsOnly && stats.currentHealth >= stats.maxHealth))
+        {
+            return;
+        }
+
+        inventoryManager.useItem(this);
     }
 
     public void UpdateUI()

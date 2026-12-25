@@ -16,4 +16,6 @@ public class ItemSO : ScriptableObject
 
     [Header("For Temporary Item")]
     public float duration;
+
+    public bool HealsOnly => currentHealth > 0 && maxHealth == 0 && speed == 0f && damage == 0;
 }
