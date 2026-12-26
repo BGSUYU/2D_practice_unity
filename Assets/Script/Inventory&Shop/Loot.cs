@@ -13,8 +13,28 @@ public class Loot : MonoBehaviour
     public ItemSO ItemSO;
 
     private bool isPickedUp;
+    private bool canBePickedUp = true;
 
     private void OnValidate()
+    {
+        if (ItemSO == null)
+        {
+            return;
+        }
+
+        UpdateAppearance();
+    }
+
+    public void Initialize(ItemSO itemSO, int quantity)
+    {
+        this.ItemSO = itemSO;
+        this.quantity = quantity;
+        isPickedUp = false;
+        canBePickedUp = false;
+        UpdateAppearance();
+    }
+
+    private void UpdateAppearance()
     {
         if (sr != null && ItemSO != null)
         {
@@ -25,7 +45,7 @@ public class Loot : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (isPickedUp || collision == null || !collision.CompareTag("Player"))
+        if (!canBePickedUp || isPickedUp || collision == null || !collision.CompareTag("Player"))
         {
             return;
         }
@@ -39,5 +59,13 @@ public class Loot : MonoBehaviour
         }
 
         Destroy(gameObject, PickUpDestroyDelay);
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision != null && collision.CompareTag("Player"))
+        {
+            canBePickedUp = true;
+        }
     }
 }

@@ -16,6 +16,7 @@ MonoBehaviour:
   itemDescription: This is Mushroom
   Icon: {fileID: 21300000, guid: e9d523a4eca2e43c0a3299c4f2e3be57, type: 3}
   isgold: 0
+  StackSize: 3
   speed: 0
   maxHealth: 0
   currentHealth: 2

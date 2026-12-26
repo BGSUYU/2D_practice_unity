@@ -7,6 +7,7 @@ public class ItemSO : ScriptableObject
     public string itemDescription;
     public Sprite Icon;
     public bool isgold;
+    [Min(1)] public int StackSize = 10;
 
     [Header("Stats")]
     public float speed;
