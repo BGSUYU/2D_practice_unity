@@ -11,7 +11,12 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
     public Image itemImage;
     public TMP_Text quantityText;
 
+    [Header("Icon Visual Normalization")]
+    public Vector2 iconTargetVisualSize = new Vector2(56f, 56f);
+    public Vector2 iconCenterOffset = Vector2.zero;
+
     private InventoryManager inventoryManager;
+    private ShopManager activeShop;
 
     private void Awake()
     {
@@ -34,6 +39,28 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
         }
     }
 
+    private void OnEnable()
+    {
+        ShopManager.OnShopStateChanged += HandleShopStateChanged;
+    }
+
+    private void OnDisable()
+    {
+        ShopManager.OnShopStateChanged -= HandleShopStateChanged;
+    }
+
+    private void HandleShopStateChanged(ShopManager shopManager, bool isOpen)
+    {
+        if (isOpen)
+        {
+            activeShop = shopManager;
+        }
+        else if (activeShop == shopManager)
+        {
+            activeShop = null;
+        }
+    }
+
     private void Start()
     {
         inventoryManager = GetComponentInParent<InventoryManager>();
@@ -48,13 +75,24 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
 
         if (eventData.button == PointerEventData.InputButton.Left)
         {
-            StatsManager stats = StatsManager.Instance;
-            if (stats == null || (itemSO.HealsOnly && stats.currentHealth >= stats.maxHealth))
+            if (activeShop != null)
             {
-                return;
+                if (activeShop.SellItem(itemSO))
+                {
+                    quantity--;
+                    UpdateUI();
+                }
             }
+            else
+            {
+                StatsManager stats = StatsManager.Instance;
+                if (stats == null || (itemSO.HealsOnly && stats.currentHealth >= stats.maxHealth))
+                {
+                    return;
+                }
 
-            inventoryManager.useItem(this);
+                inventoryManager.useItem(this);
+            }
         }
         else if (eventData.button == PointerEventData.InputButton.Right)
         {
@@ -64,12 +102,17 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
 
     public void UpdateUI()
     {
+        if (quantity <= 0)
+        {
+            quantity = 0;
+            itemSO = null;
+        }
+
         bool hasItem = itemSO != null && quantity > 0;
 
         if (itemImage != null)
         {
-            itemImage.sprite = hasItem ? itemSO.Icon : null;
-            itemImage.enabled = hasItem;
+            ItemIconUtility.ApplyFittedSprite(itemImage, hasItem ? itemSO.Icon : null, iconTargetVisualSize, iconCenterOffset);
         }
 
         if (quantityText != null)

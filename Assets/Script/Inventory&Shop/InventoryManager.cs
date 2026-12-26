@@ -34,7 +34,7 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
-    private void UpdateGoldUI()
+    public void UpdateGoldUI()
     {
         if (GoldText != null)
         {
