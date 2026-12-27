@@ -41,7 +41,20 @@ public class ShopKeeper : MonoBehaviour
 
     private void Start()
     {
+        ResolveShopManager();
         SetPromptVisible(false);
+    }
+
+    private void ResolveShopManager()
+    {
+        if (ShopManager.Instance != null && shopManager != ShopManager.Instance)
+        {
+            shopManager = ShopManager.Instance;
+        }
+        else if (shopManager == null)
+        {
+            shopManager = FindFirstObjectByType<ShopManager>(FindObjectsInactive.Include);
+        }
     }
 
     private void Update()
@@ -84,6 +97,7 @@ public class ShopKeeper : MonoBehaviour
 
     public void OpenShop()
     {
+        ResolveShopManager();
         if (isShopOpen || shopManager == null)
         {
             return;

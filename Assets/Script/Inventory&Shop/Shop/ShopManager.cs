@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class ShopManager : MonoBehaviour
 {
+    public static ShopManager Instance { get; private set; }
     public static event Action<ShopManager, bool> OnShopStateChanged;
 
     public List<ShopItems> shopItems = new List<ShopItems>();
@@ -18,6 +19,11 @@ public class ShopManager : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance == null || Instance == this)
+        {
+            Instance = this;
+        }
+
         shopCanvasGroup = GetComponent<CanvasGroup>();
         shopRaycaster = GetComponent<GraphicRaycaster>();
         shopInfo = GetComponentInChildren<ShopInfo>(true);
@@ -28,6 +34,14 @@ public class ShopManager : MonoBehaviour
             {
                 shopkeeperUIAnimator = portraitTransform.GetComponent<Animator>();
             }
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
         }
     }
 

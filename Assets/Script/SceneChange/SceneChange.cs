@@ -9,6 +9,7 @@ public class SceneChange : MonoBehaviour
 
     [Header("Target Scene")]
     public string sceneToLoad;
+    public Vector2 newPlayerPosition;
 
     [Header("Fade Transition")]
     public Animator fadeAnim;
@@ -17,6 +18,7 @@ public class SceneChange : MonoBehaviour
     [Header("Trigger Settings")]
     public string playerTag = "Player";
 
+    private Transform player;
     private bool isTransitioning;
 
     private void Reset()
@@ -47,6 +49,7 @@ public class SceneChange : MonoBehaviour
             return;
         }
 
+        player = collision.transform;
         isTransitioning = true;
         Time.timeScale = 1f;
 
@@ -69,6 +72,7 @@ public class SceneChange : MonoBehaviour
         }
         else
         {
+            MovePlayerToTargetPosition();
             SceneManager.LoadScene(sceneToLoad);
         }
     }
@@ -76,6 +80,23 @@ public class SceneChange : MonoBehaviour
     private IEnumerator DelayFade()
     {
         yield return new WaitForSeconds(fadeTime);
+        MovePlayerToTargetPosition();
         SceneManager.LoadScene(sceneToLoad);
+    }
+
+    private void MovePlayerToTargetPosition()
+    {
+        if (player == null)
+        {
+            return;
+        }
+
+        Vector3 currentPosition = player.position;
+        player.position = new Vector3(newPlayerPosition.x, newPlayerPosition.y, currentPosition.z);
+
+        if (player.TryGetComponent(out Rigidbody2D body))
+        {
+            body.velocity = Vector2.zero;
+        }
     }
 }
