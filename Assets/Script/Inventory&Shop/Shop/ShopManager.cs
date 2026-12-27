@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ShopManager : MonoBehaviour
 {
@@ -9,6 +10,26 @@ public class ShopManager : MonoBehaviour
     public List<ShopItems> shopItems = new List<ShopItems>();
     public ShopSlot[] shopSlots;
     public InventoryManager inventoryManager;
+    public Animator shopkeeperUIAnimator;
+
+    private CanvasGroup shopCanvasGroup;
+    private GraphicRaycaster shopRaycaster;
+    private ShopInfo shopInfo;
+
+    private void Awake()
+    {
+        shopCanvasGroup = GetComponent<CanvasGroup>();
+        shopRaycaster = GetComponent<GraphicRaycaster>();
+        shopInfo = GetComponentInChildren<ShopInfo>(true);
+        if (shopkeeperUIAnimator == null)
+        {
+            Transform portraitTransform = transform.Find("ShopkeeperUI");
+            if (portraitTransform != null)
+            {
+                shopkeeperUIAnimator = portraitTransform.GetComponent<Animator>();
+            }
+        }
+    }
 
     private void EnsureSlots()
     {
@@ -21,12 +42,98 @@ public class ShopManager : MonoBehaviour
     private void Start()
     {
         PopulateShopItems();
-        OnShopStateChanged?.Invoke(this, true);
+        SetShopUIVisible(false);
+    }
+
+    public void SetShopUIVisible(bool visible)
+    {
+        if (shopCanvasGroup == null)
+        {
+            shopCanvasGroup = GetComponent<CanvasGroup>();
+        }
+
+        if (shopRaycaster == null)
+        {
+            shopRaycaster = GetComponent<GraphicRaycaster>();
+        }
+
+        if (shopInfo == null)
+        {
+            shopInfo = GetComponentInChildren<ShopInfo>(true);
+        }
+
+        if (!visible && shopInfo != null)
+        {
+            shopInfo.HideItemInfo();
+        }
+
+        if (shopCanvasGroup != null)
+        {
+            shopCanvasGroup.alpha = visible ? 1f : 0f;
+            shopCanvasGroup.interactable = visible;
+            shopCanvasGroup.blocksRaycasts = visible;
+        }
+
+        if (shopRaycaster != null)
+        {
+            shopRaycaster.enabled = visible;
+        }
+
+        OnShopStateChanged?.Invoke(this, visible);
+    }
+
+    public void OpenItemTab()
+    {
+        if (ShopKeeper.CurrentShopKeeper != null)
+        {
+            ShopKeeper.CurrentShopKeeper.OpenItemShop();
+        }
+    }
+
+    public void OpenWeaponTab()
+    {
+        if (ShopKeeper.CurrentShopKeeper != null)
+        {
+            ShopKeeper.CurrentShopKeeper.OpenWeaponShop();
+        }
+    }
+
+    public void OpenArmourTab()
+    {
+        if (ShopKeeper.CurrentShopKeeper != null)
+        {
+            ShopKeeper.CurrentShopKeeper.OpenArmourShop();
+        }
+    }
+
+    public void SetShopkeeperPortrait(RuntimeAnimatorController controller)
+    {
+        if (controller == null)
+        {
+            return;
+        }
+
+        if (shopkeeperUIAnimator == null)
+        {
+            Transform portraitTransform = transform.Find("ShopkeeperUI");
+            if (portraitTransform != null)
+            {
+                shopkeeperUIAnimator = portraitTransform.GetComponent<Animator>();
+            }
+        }
+
+        if (shopkeeperUIAnimator != null)
+        {
+            shopkeeperUIAnimator.runtimeAnimatorController = controller;
+            shopkeeperUIAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            shopkeeperUIAnimator.Rebind();
+            shopkeeperUIAnimator.Update(0f);
+        }
     }
 
     public void PopulateShopItems(List<ShopItems> items)
     {
-        shopItems = items ?? new List<ShopItems>();
+        shopItems = items != null ? new List<ShopItems>(items) : new List<ShopItems>();
         PopulateShopItems();
     }
 
