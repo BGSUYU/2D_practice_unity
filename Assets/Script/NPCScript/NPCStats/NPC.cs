@@ -63,7 +63,11 @@ public class NPC : MonoBehaviour
         if (wander == null) wander = GetComponent<NPC_Wander>();
         if (talk == null) talk = GetComponent<NPC_Talk>();
         if (rb == null) rb = GetComponent<Rigidbody2D>();
-        if (anim == null) anim = GetComponentInChildren<Animator>();
+        if (anim == null)
+        {
+            Transform spriteTransform = transform.Find("Sprite");
+            anim = spriteTransform != null ? spriteTransform.GetComponent<Animator>() : GetComponentInChildren<Animator>();
+        }
     }
 
     public void SwitchState(NPCState newState)
@@ -83,9 +87,14 @@ public class NPC : MonoBehaviour
         NPCState previousState = currentState;
         currentState = resolvedState;
 
-        if (patrol != null) patrol.enabled = (resolvedState == NPCState.Patrol);
-        if (wander != null) wander.enabled = (resolvedState == NPCState.Wander);
-        if (talk != null) talk.enabled = (resolvedState == NPCState.Talk);
+        // 先禁用非目标状态，再启用目标状态，避免旧状态的 OnDisable 覆盖新状态的动画或速度
+        if (patrol != null && resolvedState != NPCState.Patrol) patrol.enabled = false;
+        if (wander != null && resolvedState != NPCState.Wander) wander.enabled = false;
+        if (talk != null && resolvedState != NPCState.Talk) talk.enabled = false;
+
+        if (patrol != null && resolvedState == NPCState.Patrol) patrol.enabled = true;
+        if (wander != null && resolvedState == NPCState.Wander) wander.enabled = true;
+        if (talk != null && resolvedState == NPCState.Talk) talk.enabled = true;
 
         if (resolvedState == NPCState.Idle)
         {

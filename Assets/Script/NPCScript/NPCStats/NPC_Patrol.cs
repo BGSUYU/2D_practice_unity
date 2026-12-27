@@ -40,8 +40,9 @@ public class NPC_Patrol : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        anim = GetComponentInChildren<Animator>();
-        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        Transform spriteTransform = transform.Find("Sprite");
+        anim = spriteTransform != null ? spriteTransform.GetComponent<Animator>() : GetComponentInChildren<Animator>();
+        spriteRenderer = spriteTransform != null ? spriteTransform.GetComponent<SpriteRenderer>() : GetComponentInChildren<SpriteRenderer>();
 
         if (rb != null)
         {
@@ -55,6 +56,7 @@ public class NPC_Patrol : MonoBehaviour
         StopPauseRoutine();
         isPaused = false;
         reachedSinglePoint = false;
+        currentAnimState = null;
 
         if (!HasValidPatrolPoints())
         {
@@ -72,6 +74,7 @@ public class NPC_Patrol : MonoBehaviour
     {
         StopPauseRoutine();
         isPaused = false;
+        currentAnimState = null;
         StopMovement();
     }
 
@@ -172,7 +175,12 @@ public class NPC_Patrol : MonoBehaviour
 
     private void PlayAnimation(string stateName)
     {
-        if (anim == null || currentAnimState == stateName)
+        if (anim == null)
+        {
+            return;
+        }
+
+        if (currentAnimState == stateName && anim.GetCurrentAnimatorStateInfo(0).IsName(stateName))
         {
             return;
         }

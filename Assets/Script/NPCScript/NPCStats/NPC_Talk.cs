@@ -14,6 +14,9 @@ public class NPC_Talk : MonoBehaviour
     private const string IdleAnimationState = "Idle";
     private const string PlayerInRangeParam = "playerInRange";
 
+    [Header("对话数据")]
+    public DialogueSOs dialogueSO;
+
     [Header("交互设置")]
     [Tooltip("Input Manager 中的交互按键名称（与 ShopKeeper 一致，默认为 Interact / E）")]
     public string interactButtonName = "Interact";
@@ -32,17 +35,46 @@ public class NPC_Talk : MonoBehaviour
     private Rigidbody2D rb;
     private Animator anim;
     private SpriteRenderer spriteRenderer;
+    private NPC npcManager;
     private Transform playerTarget;
     private bool isTalking;
 
     public bool IsTalking => isTalking;
     public Transform PlayerTarget => playerTarget;
+    public bool CanInteractNow
+    {
+        get
+        {
+            if (!isActiveAndEnabled)
+            {
+                return false;
+            }
+
+            if (npcManager != null)
+            {
+                return npcManager.IsPlayerInRange && npcManager.currentState == NPC.NPCState.Talk;
+            }
+
+            return playerTarget != null;
+        }
+    }
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        anim = GetComponentInChildren<Animator>();
-        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        npcManager = GetComponent<NPC>();
+        Transform spriteTransform = transform.Find("Sprite");
+        anim = spriteTransform != null ? spriteTransform.GetComponent<Animator>() : GetComponentInChildren<Animator>();
+        spriteRenderer = spriteTransform != null ? spriteTransform.GetComponent<SpriteRenderer>() : GetComponentInChildren<SpriteRenderer>();
+
+        if (interactAnim == null)
+        {
+            Transform iconTransform = transform.Find("对话Icon") ?? transform.Find("InteractIcon");
+            if (iconTransform != null)
+            {
+                interactAnim = iconTransform.GetComponent<Animator>();
+            }
+        }
 
         if (rb != null)
         {
@@ -62,10 +94,17 @@ public class NPC_Talk : MonoBehaviour
 
         FacePlayer();
         SetPromptVisible(true);
+        SyncTalkTargetRegistration();
     }
 
     private void OnDisable()
     {
+        DialogueManager manager = ResolveDialogueManager();
+        if (manager != null)
+        {
+            manager.UnregisterTalkTarget(this);
+        }
+
         isTalking = false;
         SetPromptVisible(false);
     }
@@ -88,7 +127,11 @@ public class NPC_Talk : MonoBehaviour
             FacePlayer();
         }
 
-        if (!string.IsNullOrEmpty(interactButtonName) && Input.GetButtonDown(interactButtonName))
+        // 当场景中存在 DialogueManager 时，由 DialogueManager 统一处理 Interact（E）按键，避免同帧双触发；
+        // 仅在无 DialogueManager 的独立测试场景中由本组件回退监听。
+        if (DialogueManager.Instance == null &&
+            !string.IsNullOrEmpty(interactButtonName) &&
+            Input.GetButtonDown(interactButtonName))
         {
             Interact();
         }
@@ -101,27 +144,75 @@ public class NPC_Talk : MonoBehaviour
         {
             FacePlayer();
         }
+
+        SyncTalkTargetRegistration();
     }
 
     public void ClearInteractTarget()
     {
         playerTarget = null;
         isTalking = false;
+        SyncTalkTargetRegistration();
+    }
+
+    public void NotifyDialogueStarted()
+    {
+        StopMovement();
+        FacePlayer();
+        isTalking = true;
+        onInteract?.Invoke();
+        OnInteractRequested?.Invoke(this);
     }
 
     public void Interact()
     {
-        isTalking = true;
         StopMovement();
         FacePlayer();
 
-        onInteract?.Invoke();
-        OnInteractRequested?.Invoke(this);
+        DialogueManager manager = ResolveDialogueManager();
+        if (manager != null)
+        {
+            manager.InteractFromTalkTarget(this);
+            isTalking = manager.IsDialogueActive;
+            return;
+        }
 
+        isTalking = true;
         if (onInteract == null || onInteract.GetPersistentEventCount() == 0)
         {
-            Debug.Log($"[NPC_Talk] 与 '{name}' 触发交互，当前等待接入具体对话流程。", this);
+            Debug.Log($"[NPC_Talk] 与 '{name}' 触发交互（尚未分配 DialogueSOs 或场景中缺少 DialogueManager）。", this);
         }
+
+        onInteract?.Invoke();
+        OnInteractRequested?.Invoke(this);
+    }
+
+    private void SyncTalkTargetRegistration()
+    {
+        DialogueManager manager = ResolveDialogueManager();
+        if (manager == null)
+        {
+            return;
+        }
+
+        if (CanInteractNow)
+        {
+            manager.RegisterTalkTarget(this);
+        }
+        else
+        {
+            manager.UnregisterTalkTarget(this);
+        }
+    }
+
+    private static DialogueManager ResolveDialogueManager()
+    {
+        if (DialogueManager.Instance != null)
+        {
+            return DialogueManager.Instance;
+        }
+
+        return FindFirstObjectByType<DialogueManager>(FindObjectsInactive.Include);
     }
 
     public void EndTalk()
