@@ -53,6 +53,11 @@ public class NPC_Patrol : MonoBehaviour
 
     private void OnEnable()
     {
+        if (rb != null)
+        {
+            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        }
+
         StopPauseRoutine();
         isPaused = false;
         reachedSinglePoint = false;

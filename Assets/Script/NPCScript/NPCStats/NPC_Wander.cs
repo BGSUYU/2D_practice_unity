@@ -90,6 +90,11 @@ public class NPC_Wander : MonoBehaviour
             hasOrigin = true;
         }
 
+        if (rb != null)
+        {
+            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        }
+
         StopPauseRoutine();
         isPaused = false;
         currentAnimState = null;

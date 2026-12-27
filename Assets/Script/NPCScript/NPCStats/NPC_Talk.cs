@@ -22,6 +22,8 @@ public class NPC_Talk : MonoBehaviour
     public string interactButtonName = "Interact";
     [Tooltip("等待交互与对话期间是否自动面向玩家")]
     public bool facePlayerWhileTalking = true;
+    [Tooltip("处于对话状态（等待交互及对话中）时冻结 NPC 物理位置，防止被玩家推动")]
+    public bool preventPushWhileTalking = true;
 
     [Header("交互提示（可选）")]
     public Animator interactAnim;
@@ -38,6 +40,8 @@ public class NPC_Talk : MonoBehaviour
     private NPC npcManager;
     private Transform playerTarget;
     private bool isTalking;
+    private RigidbodyConstraints2D savedConstraints = RigidbodyConstraints2D.FreezeRotation;
+    private bool isPositionLocked;
 
     public bool IsTalking => isTalking;
     public Transform PlayerTarget => playerTarget;
@@ -80,12 +84,20 @@ public class NPC_Talk : MonoBehaviour
         {
             rb.gravityScale = 0f;
             rb.freezeRotation = true;
+            savedConstraints = rb.constraints;
         }
     }
 
     private void OnEnable()
     {
-        StopMovement();
+        if (preventPushWhileTalking)
+        {
+            SetPositionLocked(true);
+        }
+        else
+        {
+            StopMovement();
+        }
 
         if (anim != null)
         {
@@ -105,13 +117,23 @@ public class NPC_Talk : MonoBehaviour
             manager.UnregisterTalkTarget(this);
         }
 
+        SetPositionLocked(false);
         isTalking = false;
         SetPromptVisible(false);
     }
 
     private void FixedUpdate()
     {
-        // 等待交互与对话期间保持静止，避免物理滑行
+        // 等待交互与对话期间保持静止并锁定物理位移，防止滑行或被玩家推动
+        if (preventPushWhileTalking && !isPositionLocked)
+        {
+            SetPositionLocked(true);
+        }
+        else if (!preventPushWhileTalking && isPositionLocked)
+        {
+            SetPositionLocked(false);
+        }
+
         StopMovement();
     }
 
@@ -220,11 +242,39 @@ public class NPC_Talk : MonoBehaviour
         isTalking = false;
     }
 
+    private void SetPositionLocked(bool locked)
+    {
+        if (rb == null)
+        {
+            return;
+        }
+
+        if (locked)
+        {
+            if (!isPositionLocked)
+            {
+                savedConstraints = (rb.constraints & ~(RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezePositionY))
+                    | RigidbodyConstraints2D.FreezeRotation;
+                isPositionLocked = true;
+            }
+
+            StopMovement();
+            rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+        else if (isPositionLocked)
+        {
+            isPositionLocked = false;
+            rb.constraints = savedConstraints;
+            StopMovement();
+        }
+    }
+
     private void StopMovement()
     {
         if (rb != null)
         {
             rb.velocity = Vector2.zero;
+            rb.angularVelocity = 0f;
         }
     }
 
