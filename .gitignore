@@ -43,3 +43,6 @@ sysinfo.txt
 
 # macOS metadata
 .DS_Store
+
+# Mono / Unity crash dumps
+mono_crash.mem.*.blob

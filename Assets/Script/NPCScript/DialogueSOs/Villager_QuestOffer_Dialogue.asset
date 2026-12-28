@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf812afcf55234003a0459ee3eea38ff, type: 3}
+  m_Name: Villager_QuestOffer_Dialogue
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
+    text: Welcome back, traveler! I have an urgent favor to ask.
+  - speaker: {fileID: 11400000, guid: b4e841fb51a7e4c41beab97e41246d97, type: 2}
+    text: Sure, Villager. What do you need help with?
+  - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
+    text: First, defeat 2 Torch Goblins prowling the eastern plains.
+  - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
+    text: Second, gather 2 Forest Mushrooms for our healing salves.
+  - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
+    text: Finish both and I'll reward you well! (Req. Lv.1)
+  options:
+  - optionText: Count on me!
+    nextDialogue: {fileID: 11400000, guid: ff4e70158525e4613ad902b737859492, type: 2}
+  - optionText: Maybe later.
+    nextDialogue: {fileID: 0}
+  requiredNPCs: []
+  requiredDialogues:
+  - {fileID: 11400000, guid: 79791d450065d43d9a8dbb2bf8b237cf, type: 2}
+  forbiddenDialogues: []
+  requiredLocations: []
+  forbiddenLocations: []
+  requiredItems: []
+  forbiddenItems: []
+  requiredFlags: []
+  requiredMinLevel: 0
+  requiredMaxLevel: 0
+  requiredAcceptableQuest: {fileID: 11400000, guid: bbe25397c6ff24bb5bd7346bbdf11f03, type: 2}
+  requiredNotStartedQuest: {fileID: 0}
+  requiredActiveQuest: {fileID: 0}
+  requiredReadyToTurnInQuest: {fileID: 0}
+  requiredCompletedQuest: {fileID: 0}
+  grantFlagsOnComplete: []
+  consumeItemsOnComplete: []
+  acceptQuestOnComplete: {fileID: 0}
+  completeQuestOnComplete: {fileID: 0}

@@ -14,8 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
-    text: This village has been peaceful for years, though goblins have been spotted
-      near the eastern forest lately.
+    text: This village has been peaceful for years, until recently.
   - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
-    text: Visit the shop and prepare yourself before heading out!
+    text: Torch Goblins have been spotted near the eastern plains.
+  - speaker: {fileID: 11400000, guid: b4e841fb51a7e4c41beab97e41246d97, type: 2}
+    text: Goblins? I'll keep my sword ready when I head out.
+  - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
+    text: Good thinking! Visit the shop first to prepare yourself.
   options: []
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredLocations: []
+  forbiddenLocations: []
+  requiredItems: []
+  forbiddenItems: []
+  requiredFlags: []
+  requiredMinLevel: 0
+  requiredMaxLevel: 0
+  requiredAcceptableQuest: {fileID: 0}
+  requiredNotStartedQuest: {fileID: 0}
+  requiredActiveQuest: {fileID: 0}
+  requiredReadyToTurnInQuest: {fileID: 0}
+  requiredCompletedQuest: {fileID: 0}
+  grantFlagsOnComplete: []
+  consumeItemsOnComplete: []
+  acceptQuestOnComplete: {fileID: 0}
+  completeQuestOnComplete: {fileID: 0}

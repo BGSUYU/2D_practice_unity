@@ -15,10 +15,31 @@ MonoBehaviour:
   lines:
   - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
     text: Hello there, traveler! Welcome to our quiet little village.
+  - speaker: {fileID: 11400000, guid: b4e841fb51a7e4c41beab97e41246d97, type: 2}
+    text: Thanks! It looks peaceful here. Anything I should know?
   - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
-    text: The road ahead can be dangerous. Is there anything I can help you with?
+    text: The road ahead can be dangerous. How can I help you today?
   options:
   - optionText: Tell me about this village.
     nextDialogue: {fileID: 11400000, guid: 1a266f0cd0dc24a35bc19289166abad5, type: 2}
   - optionText: Goodbye.
     nextDialogue: {fileID: 0}
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredLocations: []
+  forbiddenLocations: []
+  requiredItems: []
+  forbiddenItems: []
+  requiredFlags: []
+  requiredMinLevel: 0
+  requiredMaxLevel: 0
+  requiredAcceptableQuest: {fileID: 0}
+  requiredNotStartedQuest: {fileID: 0}
+  requiredActiveQuest: {fileID: 0}
+  requiredReadyToTurnInQuest: {fileID: 0}
+  requiredCompletedQuest: {fileID: 0}
+  grantFlagsOnComplete: []
+  consumeItemsOnComplete: []
+  acceptQuestOnComplete: {fileID: 0}
+  completeQuestOnComplete: {fileID: 0}

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea2f18f514f704635b837e10e959dc94, type: 3}
+  m_Name: Villager_ForestThreat_Quest
+  m_EditorClassIdentifier: 
+  questId: villager_forest_threat
+  questTitle: Clear the Eastern Threat
+  description: Defeat 2 Torch Goblins near the eastern plains and gather 2 Forest
+    Mushrooms for Villager's healing salves.
+  questGiver: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
+  requiredLevel: 1
+  prerequisiteQuests: []
+  requiredDialogues: []
+  canAbandon: 1
+  autoTrackOnAccept: 1
+  allowDirectClaimInUI: 1
+  objectives:
+  - objectiveType: 0
+    description: Defeat Torch Goblins
+    requiredAmount: 2
+    targetEnemyId: Torch
+    targetItem: {fileID: 0}
+    consumeItemOnComplete: 0
+    targetActor: {fileID: 0}
+    targetLocation: {fileID: 0}
+  - objectiveType: 1
+    description: Gather Forest Mushrooms
+    requiredAmount: 2
+    targetEnemyId: Torch
+    targetItem: {fileID: 11400000, guid: 09800db5f354a4305be05c22a978fa7c, type: 2}
+    consumeItemOnComplete: 1
+    targetActor: {fileID: 0}
+    targetLocation: {fileID: 0}
+  rewards:
+    goldReward: 50
+    expReward: 10
+    skillPointReward: 1
+    itemRewards:
+    - item: {fileID: 11400000, guid: 9614aaaca1ae2488daf1f1a16b0c35a4, type: 2}
+      quantity: 2
+    statReward:
+      bonusMaxHealth: 5
+      healHealth: 5
+      bonusDamage: 1
+      bonusMoveSpeed: 0.5

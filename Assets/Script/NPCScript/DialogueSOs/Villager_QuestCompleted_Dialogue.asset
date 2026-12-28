@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf812afcf55234003a0459ee3eea38ff, type: 3}
+  m_Name: Villager_QuestCompleted_Dialogue
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
+    text: Thanks to you, the eastern road is peaceful again!
+  - speaker: {fileID: 11400000, guid: b4e841fb51a7e4c41beab97e41246d97, type: 2}
+    text: Glad I could help. Let me know if anything else comes up.
+  options: []
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredLocations: []
+  forbiddenLocations: []
+  requiredItems: []
+  forbiddenItems: []
+  requiredFlags: []
+  requiredMinLevel: 0
+  requiredMaxLevel: 0
+  requiredAcceptableQuest: {fileID: 0}
+  requiredNotStartedQuest: {fileID: 0}
+  requiredActiveQuest: {fileID: 0}
+  requiredReadyToTurnInQuest: {fileID: 0}
+  requiredCompletedQuest: {fileID: 11400000, guid: bbe25397c6ff24bb5bd7346bbdf11f03, type: 2}
+  grantFlagsOnComplete: []
+  consumeItemsOnComplete: []
+  acceptQuestOnComplete: {fileID: 0}
+  completeQuestOnComplete: {fileID: 0}

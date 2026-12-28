@@ -41,6 +41,9 @@ public class GameManager : MonoBehaviour
     private StatsManager stats;
     private SkillTreeManager skillTree;
     private ExpManager exp;
+    private QuestUI questUI;
+    private QuestManager questManager;
+    private MiniMenuUI miniMenuUI;
 
     public Transform PersistentPlayer { get; private set; }
     public DialogueManager Dialogue => dialogue;
@@ -50,6 +53,9 @@ public class GameManager : MonoBehaviour
     public StatsManager Stats => stats;
     public SkillTreeManager SkillTree => skillTree;
     public ExpManager Exp => exp;
+    public QuestUI QuestUI => questUI;
+    public QuestManager QuestManager => questManager;
+    public MiniMenuUI MiniMenuUI => miniMenuUI;
 
     public static object ActiveMenuOwner
     {
@@ -207,6 +213,9 @@ public class GameManager : MonoBehaviour
         if (stats == null) stats = obj.GetComponentInChildren<StatsManager>(true);
         if (skillTree == null) skillTree = obj.GetComponentInChildren<SkillTreeManager>(true);
         if (exp == null) exp = obj.GetComponentInChildren<ExpManager>(true);
+        if (questUI == null) questUI = obj.GetComponentInChildren<QuestUI>(true);
+        if (questManager == null) questManager = obj.GetComponentInChildren<QuestManager>(true);
+        if (miniMenuUI == null) miniMenuUI = obj.GetComponentInChildren<MiniMenuUI>(true);
     }
 
     public static DialogueManager GetDialogue()
@@ -277,6 +286,36 @@ public class GameManager : MonoBehaviour
         }
 
         return FindFirstObjectByType<ExpManager>(FindObjectsInactive.Include);
+    }
+
+    public static QuestUI GetQuestUI()
+    {
+        if (Instance != null)
+        {
+            return ResolveCached(ref Instance.questUI, QuestUI.Instance);
+        }
+
+        return ResolveStandalone(QuestUI.Instance);
+    }
+
+    public static QuestManager GetQuestManager()
+    {
+        if (Instance != null)
+        {
+            return ResolveCached(ref Instance.questManager, QuestManager.Instance);
+        }
+
+        return ResolveStandalone(QuestManager.Instance);
+    }
+
+    public static MiniMenuUI GetMiniMenuUI()
+    {
+        if (Instance != null)
+        {
+            return ResolveCached(ref Instance.miniMenuUI, MiniMenuUI.Instance);
+        }
+
+        return ResolveStandalone(MiniMenuUI.Instance);
     }
 
     public static Transform GetPlayer()
@@ -465,6 +504,12 @@ public class GameManager : MonoBehaviour
         {
             history.ResetHistory();
         }
+
+        QuestManager activeQuestManager = GetQuestManager();
+        if (activeQuestManager != null)
+        {
+            activeQuestManager.ResetAllQuests();
+        }
     }
 
     private IEnumerator SceneTransitionRoutine(
@@ -523,6 +568,18 @@ public class GameManager : MonoBehaviour
         if (activeStats != null && activeStats.statsUI != null && activeStats.statsUI.IsOpen)
         {
             activeStats.statsUI.Close();
+        }
+
+        QuestUI activeQuestUI = GetQuestUI();
+        if (activeQuestUI != null && activeQuestUI.IsOpen)
+        {
+            activeQuestUI.Close();
+        }
+
+        MiniMenuUI activeMiniMenu = GetMiniMenuUI();
+        if (activeMiniMenu != null && activeMiniMenu.IsExpanded)
+        {
+            activeMiniMenu.CollapseMenu();
         }
     }
 

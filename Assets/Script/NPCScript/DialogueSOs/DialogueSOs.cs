@@ -24,16 +24,38 @@ public class DialogueSOs : ScriptableObject
     [Tooltip("需要已解锁的剧情标记（可选）")]
     public string[] requiredFlags;
 
+    [Header("等级与任务条件（可选）")]
+    [Tooltip("要求玩家等级 >= 此值（0 表示无限制）")]
+    [Min(0)] public int requiredMinLevel = 0;
+    [Tooltip("要求玩家等级 <= 此值（0 表示无限制）")]
+    [Min(0)] public int requiredMaxLevel = 0;
+    [Tooltip("要求该任务当前满足接取条件（未接取且满足等级与前置要求）")]
+    public QuestSO requiredAcceptableQuest;
+    [Tooltip("要求该任务处于未接取状态（不检查等级，可用于提示等级不足）")]
+    public QuestSO requiredNotStartedQuest;
+    [Tooltip("要求该任务处于进行中状态（尚未完成所有目标）")]
+    public QuestSO requiredActiveQuest;
+    [Tooltip("要求该任务已满足所有目标、可提交状态")]
+    public QuestSO requiredReadyToTurnInQuest;
+    [Tooltip("要求该任务已完成")]
+    public QuestSO requiredCompletedQuest;
+
     [Header("完成后效果（可选）")]
     [Tooltip("对话节点完成后解锁的剧情标记")]
     public string[] grantFlagsOnComplete;
     [Tooltip("对话节点完成后从背包扣除的物品列表（可选）")]
     public DialogueItemRequirement[] consumeItemsOnComplete;
+    [Tooltip("对话节点完成后自动接取的任务（可选）")]
+    public QuestSO acceptQuestOnComplete;
+    [Tooltip("对话节点完成后自动提交并结算奖励的任务（可选）")]
+    public QuestSO completeQuestOnComplete;
 
     public bool IsConditionMet()
     {
         DialogueHistoryTracker tracker = GameManager.GetDialogueHistory();
         InventoryManager inventory = GameManager.GetInventory();
+        QuestManager questManager = GameManager.GetQuestManager();
+        ExpManager expManager = GameManager.GetExp();
 
         return AreAllNPCsSpoken(requiredNPCs, tracker)
             && AreAllDialoguesCompleted(requiredDialogues, tracker)
@@ -42,7 +64,9 @@ public class DialogueSOs : ScriptableObject
             && !HasAnyLocationVisited(forbiddenLocations, tracker)
             && AreAllItemsOwned(requiredItems, inventory)
             && !HasAnyItemOwned(forbiddenItems, inventory)
-            && AreAllFlagsUnlocked(requiredFlags, tracker);
+            && AreAllFlagsUnlocked(requiredFlags, tracker)
+            && IsLevelConditionMet(requiredMinLevel, requiredMaxLevel, expManager)
+            && IsQuestConditionMet(questManager);
     }
 
     private static bool AreAllNPCsSpoken(ActorSOs[] npcs, DialogueHistoryTracker tracker)
@@ -191,6 +215,73 @@ public class DialogueSOs : ScriptableObject
             {
                 return false;
             }
+        }
+
+        return true;
+    }
+
+    private static bool IsLevelConditionMet(int minLevel, int maxLevel, ExpManager expManager)
+    {
+        if (minLevel <= 0 && maxLevel <= 0)
+        {
+            return true;
+        }
+
+        int currentLevel = expManager != null ? Mathf.Max(1, expManager.level) : 1;
+        if (minLevel > 0 && currentLevel < minLevel)
+        {
+            return false;
+        }
+
+        if (maxLevel > 0 && currentLevel > maxLevel)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private bool IsQuestConditionMet(QuestManager questManager)
+    {
+        bool needsQuestManager = requiredAcceptableQuest != null ||
+                                 requiredNotStartedQuest != null ||
+                                 requiredActiveQuest != null ||
+                                 requiredReadyToTurnInQuest != null ||
+                                 requiredCompletedQuest != null;
+
+        if (!needsQuestManager)
+        {
+            return true;
+        }
+
+        if (questManager == null)
+        {
+            return false;
+        }
+
+        if (requiredAcceptableQuest != null && !questManager.CanAcceptQuest(requiredAcceptableQuest))
+        {
+            return false;
+        }
+
+        if (requiredNotStartedQuest != null && !questManager.IsQuestNotStarted(requiredNotStartedQuest))
+        {
+            return false;
+        }
+
+        if (requiredActiveQuest != null && !questManager.IsQuestActive(requiredActiveQuest))
+        {
+            return false;
+        }
+
+        if (requiredReadyToTurnInQuest != null && !questManager.IsQuestReadyToTurnIn(requiredReadyToTurnInQuest))
+        {
+            return false;
+        }
+
+        if (requiredCompletedQuest != null && !questManager.IsQuestCompleted(requiredCompletedQuest))
+        {
+            return false;
         }
 
         return true;

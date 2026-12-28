@@ -57,6 +57,9 @@ public class DialogueManager : MonoBehaviour
     private NPC_Talk activeTalkTarget;
     private readonly List<Button> spawnedChoiceButtons = new List<Button>();
     private GraphicRaycaster rootRaycaster;
+    private Vector2 defaultPortraitSize;
+    private Vector2 defaultPortraitPosition;
+    private bool hasCachedPortraitTransform;
 
     public bool IsDialogueActive => isDialogueActive;
     public bool IsTyping => isTyping;
@@ -82,6 +85,7 @@ public class DialogueManager : MonoBehaviour
             }
         }
         AutoResolveReferences();
+        CacheDefaultPortraitTransform();
         rootRaycaster = GetComponent<GraphicRaycaster>();
 
         // 一开始即隐藏 DialogueCanvas，确保未触发交互时界面不可见
@@ -407,6 +411,7 @@ public class DialogueManager : MonoBehaviour
             Sprite speakerPortrait = line != null && line.speaker != null ? line.speaker.portrait : null;
             portrait.sprite = speakerPortrait;
             portrait.enabled = speakerPortrait != null;
+            ApplyPortraitFraming(line != null ? line.speaker : null);
         }
 
         currentFullLine = line != null && line.text != null ? line.text : string.Empty;
@@ -649,10 +654,61 @@ public class DialogueManager : MonoBehaviour
                 }
             }
         }
+
+        QuestManager questManager = GameManager.GetQuestManager();
+        if (questManager != null)
+        {
+            if (currentDialogue.completeQuestOnComplete != null)
+            {
+                questManager.CompleteQuest(currentDialogue.completeQuestOnComplete);
+            }
+
+            if (currentDialogue.acceptQuestOnComplete != null)
+            {
+                questManager.AcceptQuest(currentDialogue.acceptQuestOnComplete);
+            }
+        }
     }
 
     private static bool HasValidOptions(DialogueSOs dialogue)
     {
         return dialogue != null && dialogue.options != null && dialogue.options.Length > 0;
+    }
+
+    private void CacheDefaultPortraitTransform()
+    {
+        if (portrait == null || hasCachedPortraitTransform)
+        {
+            return;
+        }
+
+        RectTransform rt = portrait.rectTransform;
+        if (rt != null)
+        {
+            defaultPortraitSize = rt.sizeDelta;
+            defaultPortraitPosition = rt.anchoredPosition;
+            hasCachedPortraitTransform = true;
+        }
+    }
+
+    private void ApplyPortraitFraming(ActorSOs speaker)
+    {
+        if (portrait == null)
+        {
+            return;
+        }
+
+        CacheDefaultPortraitTransform();
+        if (!hasCachedPortraitTransform)
+        {
+            return;
+        }
+
+        float scale = speaker != null && speaker.portraitScale > 0.01f ? speaker.portraitScale : 1f;
+        Vector2 offset = speaker != null ? speaker.portraitOffset : Vector2.zero;
+
+        RectTransform rt = portrait.rectTransform;
+        rt.sizeDelta = defaultPortraitSize * scale;
+        rt.anchoredPosition = defaultPortraitPosition + offset;
     }
 }
