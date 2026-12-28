@@ -81,6 +81,7 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
                 {
                     quantity--;
                     UpdateUI();
+                    inventoryManager.NotifyInventoryChanged();
                 }
             }
             else

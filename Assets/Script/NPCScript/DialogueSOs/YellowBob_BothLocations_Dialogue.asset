@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf812afcf55234003a0459ee3eea38ff, type: 3}
+  m_Name: YellowBob_BothLocations_Dialogue
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
+    text: No way! You've explored BOTH the northern Plains AND the Castle Front plaza?!
+  - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
+    text: You know every corner of these lands better than the villagers! YellowBob
+      salutes a true adventurer!
+  options:
+  - optionText: Just getting started!
+    nextDialogue: {fileID: 0}
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredLocations:
+  - {fileID: 11400000, guid: edb12155108e244dbb9c4b24fc26d5f6, type: 2}
+  - {fileID: 11400000, guid: 441056baecfd64781bfb5d4868febf40, type: 2}
+  forbiddenLocations: []
+  requiredFlags: []
+  grantFlagsOnComplete: []

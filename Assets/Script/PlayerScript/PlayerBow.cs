@@ -71,7 +71,8 @@ public class PlayerBow : MonoBehaviour
             FinishShooting();
         }
 
-        if (Time.timeScale == 0f ||
+        if (GameManager.IsPaused ||
+            GameManager.IsTransitioningScene ||
             isShooting ||
             (playerMovement != null && playerMovement.IsKnockback) ||
             !Input.GetButtonDown("Shoot"))

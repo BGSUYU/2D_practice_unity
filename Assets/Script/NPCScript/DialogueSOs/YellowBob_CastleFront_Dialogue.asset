@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf812afcf55234003a0459ee3eea38ff, type: 3}
+  m_Name: YellowBob_CastleFront_Dialogue
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
+    text: Hey! I saw you step right up to the Castle Front plaza!
+  - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
+    text: Impressive view from up there, right? Since you're a real explorer, I'm
+      YellowBob! Have you explored the northern Plains yet?
+  options:
+  - optionText: The Castle looks awesome!
+    nextDialogue: {fileID: 0}
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredLocations:
+  - {fileID: 11400000, guid: 441056baecfd64781bfb5d4868febf40, type: 2}
+  forbiddenLocations: []
+  requiredFlags: []
+  grantFlagsOnComplete: []

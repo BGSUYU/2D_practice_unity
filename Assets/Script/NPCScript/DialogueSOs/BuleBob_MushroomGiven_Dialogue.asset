@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf812afcf55234003a0459ee3eea38ff, type: 3}
+  m_Name: BuleBob_MushroomGiven_Dialogue
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker: {fileID: 11400000, guid: 416110d685e0c47c599925f571eeb1fa, type: 2}
+    text: Awesome! Thanks a ton for the 5 Mushrooms, traveler!
+  - speaker: {fileID: 11400000, guid: 416110d685e0c47c599925f571eeb1fa, type: 2}
+    text: This is going to make the best village stew ever. Come visit anytime!
+  options:
+  - optionText: Enjoy the stew, BuleBob!
+    nextDialogue: {fileID: 0}
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredLocations: []
+  forbiddenLocations: []
+  requiredItems: []
+  forbiddenItems: []
+  requiredFlags: []
+  grantFlagsOnComplete:
+  - BuleBob_GaveMushrooms
+  consumeItemsOnComplete:
+  - item: {fileID: 11400000, guid: 09800db5f354a4305be05c22a978fa7c, type: 2}
+    requiredQuantity: 5

@@ -15,10 +15,12 @@ public class DialogueHistoryTracker : MonoBehaviour
     [Header("运行态记录（仅供 Inspector 调试查看）")]
     [SerializeField] private List<ActorSOs> spokenNPCList = new List<ActorSOs>();
     [SerializeField] private List<DialogueSOs> completedDialogueList = new List<DialogueSOs>();
+    [SerializeField] private List<LocationSOs> visitedLocationList = new List<LocationSOs>();
     [SerializeField] private List<string> unlockedFlagList = new List<string>();
 
     private readonly HashSet<ActorSOs> spokenNPCs = new HashSet<ActorSOs>();
     private readonly HashSet<DialogueSOs> completedDialogues = new HashSet<DialogueSOs>();
+    private readonly HashSet<LocationSOs> visitedLocations = new HashSet<LocationSOs>();
     private readonly HashSet<string> unlockedFlags = new HashSet<string>();
 
     public event Action OnHistoryUpdated;
@@ -56,6 +58,12 @@ public class DialogueHistoryTracker : MonoBehaviour
             if (completedDialogueList[i] != null) completedDialogues.Add(completedDialogueList[i]);
         }
 
+        visitedLocations.Clear();
+        for (int i = 0; i < visitedLocationList.Count; i++)
+        {
+            if (visitedLocationList[i] != null) visitedLocations.Add(visitedLocationList[i]);
+        }
+
         unlockedFlags.Clear();
         for (int i = 0; i < unlockedFlagList.Count; i++)
         {
@@ -85,6 +93,17 @@ public class DialogueHistoryTracker : MonoBehaviour
         OnHistoryUpdated?.Invoke();
     }
 
+    public void RecordLocation(LocationSOs locationSO)
+    {
+        if (locationSO == null || !visitedLocations.Add(locationSO))
+        {
+            return;
+        }
+
+        visitedLocationList.Add(locationSO);
+        OnHistoryUpdated?.Invoke();
+    }
+
     public void SetFlag(string flag)
     {
         if (string.IsNullOrEmpty(flag) || !unlockedFlags.Add(flag))
@@ -106,6 +125,11 @@ public class DialogueHistoryTracker : MonoBehaviour
         return dialogueSO != null && completedDialogues.Contains(dialogueSO);
     }
 
+    public bool HasVisitedLocation(LocationSOs locationSO)
+    {
+        return locationSO != null && visitedLocations.Contains(locationSO);
+    }
+
     public bool HasFlag(string flag)
     {
         return !string.IsNullOrEmpty(flag) && unlockedFlags.Contains(flag);
@@ -115,9 +139,11 @@ public class DialogueHistoryTracker : MonoBehaviour
     {
         spokenNPCs.Clear();
         completedDialogues.Clear();
+        visitedLocations.Clear();
         unlockedFlags.Clear();
         spokenNPCList.Clear();
         completedDialogueList.Clear();
+        visitedLocationList.Clear();
         unlockedFlagList.Clear();
         OnHistoryUpdated?.Invoke();
     }

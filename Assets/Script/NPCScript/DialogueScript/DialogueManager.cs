@@ -49,7 +49,6 @@ public class DialogueManager : MonoBehaviour
     private bool choicesVisible;
     private string currentFullLine = string.Empty;
     private Coroutine typingRoutine;
-    private float timeScaleBeforeDialogue = 1f;
     private bool acquiredMenuLock;
     private int lastInteractFrame = -1;
     private bool hasRecordedCurrentNodeCompletion;
@@ -77,6 +76,10 @@ public class DialogueManager : MonoBehaviour
         if (GetComponent<DialogueHistoryTracker>() == null && DialogueHistoryTracker.Instance == null)
         {
             gameObject.AddComponent<DialogueHistoryTracker>();
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RefreshCoreServices();
+            }
         }
         AutoResolveReferences();
         rootRaycaster = GetComponent<GraphicRaycaster>();
@@ -271,17 +274,7 @@ public class DialogueManager : MonoBehaviour
 
     private static bool IsExternalUIUnblocked()
     {
-        if (Time.timeScale <= 0f)
-        {
-            return false;
-        }
-
-        if (ShopKeeper.CurrentShopKeeper != null && ShopKeeper.CurrentShopKeeper.IsShopOpen)
-        {
-            return false;
-        }
-
-        return true;
+        return !GameManager.IsGameplayBlocked;
     }
 
     private NPC_Talk GetActiveTalkTarget()
@@ -324,14 +317,12 @@ public class DialogueManager : MonoBehaviour
 
         if (!isDialogueActive && pauseGameDuringDialogue)
         {
-            if (!SkillTreeManager.TryAcquireMenu(this))
+            if (!GameManager.TryAcquireMenu(this, true))
             {
                 return;
             }
 
             acquiredMenuLock = true;
-            timeScaleBeforeDialogue = Time.timeScale;
-            Time.timeScale = 0f;
         }
 
         StopTypingRoutine();
@@ -394,7 +385,11 @@ public class DialogueManager : MonoBehaviour
 
         if (line != null && line.speaker != null)
         {
-            DialogueHistoryTracker.Instance?.RecordNPC(line.speaker);
+            DialogueHistoryTracker tracker = GameManager.GetDialogueHistory();
+            if (tracker != null)
+            {
+                tracker.RecordNPC(line.speaker);
+            }
         }
 
         if (dialogueIndex >= currentDialogue.lines.Length)
@@ -615,8 +610,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         acquiredMenuLock = false;
-        Time.timeScale = timeScaleBeforeDialogue;
-        SkillTreeManager.ReleaseMenu(this);
+        GameManager.ReleaseMenu(this);
     }
 
     private void RecordCurrentNodeCompletion()
@@ -627,18 +621,32 @@ public class DialogueManager : MonoBehaviour
         }
 
         hasRecordedCurrentNodeCompletion = true;
-        DialogueHistoryTracker tracker = DialogueHistoryTracker.Instance;
-        if (tracker == null)
+        DialogueHistoryTracker tracker = GameManager.GetDialogueHistory();
+        if (tracker != null)
         {
-            return;
+            tracker.RecordDialogue(currentDialogue);
+            if (currentDialogue.grantFlagsOnComplete != null)
+            {
+                for (int i = 0; i < currentDialogue.grantFlagsOnComplete.Length; i++)
+                {
+                    tracker.SetFlag(currentDialogue.grantFlagsOnComplete[i]);
+                }
+            }
         }
 
-        tracker.RecordDialogue(currentDialogue);
-        if (currentDialogue.grantFlagsOnComplete != null)
+        if (currentDialogue.consumeItemsOnComplete != null && currentDialogue.consumeItemsOnComplete.Length > 0)
         {
-            for (int i = 0; i < currentDialogue.grantFlagsOnComplete.Length; i++)
+            InventoryManager inventory = GameManager.GetInventory();
+            if (inventory != null)
             {
-                tracker.SetFlag(currentDialogue.grantFlagsOnComplete[i]);
+                for (int i = 0; i < currentDialogue.consumeItemsOnComplete.Length; i++)
+                {
+                    DialogueItemRequirement req = currentDialogue.consumeItemsOnComplete[i];
+                    if (req != null && req.item != null && req.requiredQuantity > 0)
+                    {
+                        inventory.RemoveItem(req.item, Mathf.Max(1, req.requiredQuantity));
+                    }
+                }
             }
         }
     }
