@@ -13,6 +13,8 @@ using UnityEngine.UI;
 /// </summary>
 public class DialogueManager : MonoBehaviour
 {
+    private const string ChineseFallbackResourcePath = "Fonts & Materials/Chinese_Fallback SDF";
+
     public static DialogueManager Instance { get; private set; }
 
     [Header("对话 UI 引用")]
@@ -79,6 +81,7 @@ public class DialogueManager : MonoBehaviour
             gameObject.AddComponent<DialogueHistoryTracker>();
         }
         AutoResolveReferences();
+        EnsureChineseFallbackFont();
         rootRaycaster = GetComponent<GraphicRaycaster>();
 
         // 一开始即隐藏 DialogueCanvas，确保未触发交互时界面不可见
@@ -640,6 +643,45 @@ public class DialogueManager : MonoBehaviour
             {
                 tracker.SetFlag(currentDialogue.grantFlagsOnComplete[i]);
             }
+        }
+    }
+
+    private void EnsureChineseFallbackFont()
+    {
+        TMP_FontAsset chineseFallback = Resources.Load<TMP_FontAsset>(ChineseFallbackResourcePath);
+        if (chineseFallback == null)
+        {
+            return;
+        }
+
+        AttachFallbackFont(actorName != null ? actorName.font : null, chineseFallback);
+        AttachFallbackFont(dialogueText != null ? dialogueText.font : null, chineseFallback);
+
+        if (choiceButtonTemplate != null)
+        {
+            TMP_Text optionLabel = choiceButtonTemplate.GetComponentInChildren<TMP_Text>(true);
+            if (optionLabel != null)
+            {
+                AttachFallbackFont(optionLabel.font, chineseFallback);
+            }
+        }
+    }
+
+    private static void AttachFallbackFont(TMP_FontAsset primaryFont, TMP_FontAsset fallbackFont)
+    {
+        if (primaryFont == null || fallbackFont == null || primaryFont == fallbackFont)
+        {
+            return;
+        }
+
+        if (primaryFont.fallbackFontAssetTable == null)
+        {
+            primaryFont.fallbackFontAssetTable = new List<TMP_FontAsset>();
+        }
+
+        if (!primaryFont.fallbackFontAssetTable.Contains(fallbackFont))
+        {
+            primaryFont.fallbackFontAssetTable.Add(fallbackFont);
         }
     }
 

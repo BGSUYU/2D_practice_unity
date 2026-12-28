@@ -14,11 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
-    text: Hello there, traveler! Welcome to our quiet little village.
+    text: "\u4F60\u597D\u5440\uFF0C\u65C5\u4EBA\uFF01\u6B22\u8FCE\u6765\u5230\u6211\u4EEC\u8FD9\u5EA7\u5B81\u9759\u7684\u5C0F\u6751\u5E84\u3002"
   - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
-    text: The road ahead can be dangerous. Is there anything I can help you with?
+    text: "\u524D\u65B9\u7684\u9053\u8DEF\u5371\u673A\u56DB\u4F0F\uFF0C\u6709\u4EC0\u4E48\u6211\u80FD\u5E2E\u4F60\u7684\u5417\uFF1F"
   options:
-  - optionText: Tell me about this village.
+  - optionText: "\u8DDF\u6211\u8BB2\u8BB2\u8FD9\u5EA7\u6751\u5E84\u5427\u3002"
     nextDialogue: {fileID: 11400000, guid: 1a266f0cd0dc24a35bc19289166abad5, type: 2}
-  - optionText: Goodbye.
+  - optionText: "\u518D\u89C1\u3002"
     nextDialogue: {fileID: 0}
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredFlags: []
+  grantFlagsOnComplete: []

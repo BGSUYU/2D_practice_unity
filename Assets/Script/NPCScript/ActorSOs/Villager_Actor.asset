@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47b16796b0f5f410ebb0ecb70b1c3c11, type: 3}
   m_Name: Villager_Actor
   m_EditorClassIdentifier: 
-  actorName: Villager
+  actorName: "\u6751\u6C11"
   portrait: {fileID: 131421481, guid: cab9223e4d7914aa185d5a149809e541, type: 3}

@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
-    text: Oh, you've already talked with PuppleBob? If he trusts you, then I can
-      tell you my name.
+    text: "\u54E6\uFF0C\u4F60\u5DF2\u7ECF\u548C PuppleBob \u804A\u8FC7\u4E86\uFF1F\u65E2\u7136\u4ED6\u8BA4\u53EF\u4F60\uFF0C\u90A3\u6211\u4E5F\u5C31\u4E0D\u85CF\u7740\u6396\u7740\u4E86\u3002"
   - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
-    text: I'm YellowBob! Have you tracked down BuleBob on the east road yet?
+    text: "\u6211\u53EB YellowBob\uFF01\u4F60\u53BB\u4E1C\u8FB9\u8DEF\u4E0A\u627E\u5230
+      BuleBob \u4E86\u5417\uFF1F"
   options:
-  - optionText: Nice to meet you, YellowBob!
+  - optionText: "\u5F88\u9AD8\u5174\u8BA4\u8BC6\u4F60\uFF0CYellowBob\uFF01"
     nextDialogue: {fileID: 0}
   requiredNPCs:
   - {fileID: 11400000, guid: 6e6502d04d1fc45cbb92316f9ca6014e, type: 2}

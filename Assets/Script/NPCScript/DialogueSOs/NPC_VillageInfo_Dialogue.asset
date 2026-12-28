@@ -14,8 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
-    text: This village has been peaceful for years, though goblins have been spotted
-      near the eastern forest lately.
+    text: "\u6751\u5B50\u4E00\u76F4\u90FD\u5F88\u7965\u548C\uFF0C\u53EA\u662F\u6700\u8FD1\u4E1C\u8FB9\u68EE\u6797\u9644\u8FD1\u5F00\u59CB\u51FA\u73B0\u54E5\u5E03\u6797\u7684\u8E2A\u8FF9\u3002"
   - speaker: {fileID: 11400000, guid: b0c21168a40bc4b8fb094eae444c476c, type: 2}
-    text: Visit the shop and prepare yourself before heading out!
+    text: "\u51FA\u53D1\u524D\u8BB0\u5F97\u53BB\u5546\u5E97\u8865\u7ED9\u7269\u8D44\u3001\u6574\u5907\u6B66\u5668\u548C\u62A4\u7532\uFF01"
   options: []
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredFlags: []
+  grantFlagsOnComplete: []

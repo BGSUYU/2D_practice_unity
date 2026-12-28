@@ -14,13 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker: {fileID: 11400000, guid: d7c22aa833fa44498beb14676b7b63bf, type: 2}
-    text: Hm? A stranger? Sorry, I don't just give out my name to people I don't
-      know.
+    text: "\u55EF\uFF1F\u964C\u751F\u4EBA\uFF1F\u62B1\u6B49\uFF0C\u6211\u53EF\u4E0D\u4F1A\u968F\u4FBF\u628A\u540D\u5B57\u544A\u8BC9\u4E0D\u8BA4\u8BC6\u7684\u4EBA\u3002"
   - speaker: {fileID: 11400000, guid: d7c22aa833fa44498beb14676b7b63bf, type: 2}
-    text: Go talk to PuppleBob first. If he vouches for you, maybe I'll introduce
-      myself.
+    text: "\u5148\u53BB\u548C PuppleBob \u804A\u804A\u5427\uFF0C\u8981\u662F\u4ED6\u4FE1\u4EFB\u4F60\uFF0C\u6211\u518D\u8003\u8651\u544A\u8BC9\u4F60\u6211\u662F\u8C01\u3002"
   options:
-  - optionText: Alright, see you around.
+  - optionText: "\u597D\u5427\uFF0C\u90A3\u6211\u5148\u53BB\u901B\u901B\u3002"
     nextDialogue: {fileID: 0}
   requiredNPCs: []
   requiredDialogues: []

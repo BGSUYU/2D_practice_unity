@@ -14,12 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker: {fileID: 11400000, guid: 416110d685e0c47c599925f571eeb1fa, type: 2}
-    text: Hello! I'm BuleBob. Just enjoying the breeze out here on the east road.
+    text: "\u4F60\u597D\uFF01\u6211\u662F BuleBob\uFF0C\u6B63\u5728\u6751\u5B50\u4E1C\u8FB9\u5439\u98CE\u6563\u6B65\u5462\u3002"
   - speaker: {fileID: 11400000, guid: 416110d685e0c47c599925f571eeb1fa, type: 2}
-    text: Feel free to look around the village. Let me know if anyone is looking
-      for me!
+    text: "\u6751\u91CC\u968F\u4FBF\u901B\u901B\u5427\uFF0C\u8981\u662F\u6709\u4EBA\u6258\u4F60\u627E\u6211\uFF0C\u518D\u6765\u8DDF\u6211\u8BF4\u4E00\u58F0\uFF01"
   options:
-  - optionText: Nice meeting you, BuleBob.
+  - optionText: "\u5F88\u9AD8\u5174\u8BA4\u8BC6\u4F60\uFF0CBuleBob\u3002"
     nextDialogue: {fileID: 0}
   requiredNPCs: []
   requiredDialogues: []

@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker: {fileID: 11400000, guid: 6e6502d04d1fc45cbb92316f9ca6014e, type: 2}
-    text: Hey there, traveler! I'm PuppleBob. Great to see a friendly face in our
-      village.
+    text: "\u563F\uFF0C\u65C5\u4EBA\uFF01\u6211\u662F PuppleBob\uFF0C\u771F\u9AD8\u5174\u5728\u6751\u91CC\u89C1\u5230\u65B0\u9762\u5B54\u3002"
   - speaker: {fileID: 11400000, guid: 6e6502d04d1fc45cbb92316f9ca6014e, type: 2}
-    text: Could you go find BuleBob over on the east road and tell him I'm looking
-      for him?
+    text: "\u80FD\u5E2E\u6211\u53BB\u627E\u4E00\u4E0B\u4E1C\u8FB9\u8DEF\u4E0A\u7684
+      BuleBob \u5417\uFF1F\u544A\u8BC9\u4ED6\u6211\u5728\u627E\u4ED6\uFF01"
   options:
-  - optionText: Sure, I'll find BuleBob.
+  - optionText: "\u6CA1\u95EE\u9898\uFF0C\u6211\u53BB\u5E2E\u4F60\u627E BuleBob\u3002"
     nextDialogue: {fileID: 0}
-  - optionText: Where is BuleBob?
+  - optionText: "BuleBob \u5728\u54EA\u513F\uFF1F"
     nextDialogue: {fileID: 11400000, guid: 1ce1f80a8e5c648eca57735105199097, type: 2}
   requiredNPCs: []
   requiredDialogues: []

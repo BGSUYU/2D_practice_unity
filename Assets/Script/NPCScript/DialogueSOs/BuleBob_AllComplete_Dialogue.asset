@@ -14,12 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker: {fileID: 11400000, guid: 416110d685e0c47c599925f571eeb1fa, type: 2}
-    text: Looks like you've wrapped up chatting with both PuppleBob and me!
+    text: "\u770B\u6765\u4F60\u5DF2\u7ECF\u628A PuppleBob \u548C\u6211\u8FD9\u8FB9\u7684\u4E8B\u5168\u90FD\u804A\u660E\u767D\u5566\uFF01"
   - speaker: {fileID: 11400000, guid: 416110d685e0c47c599925f571eeb1fa, type: 2}
-    text: PuppleBob, YellowBob, and I are throwing a village feast later. You're
-      our guest of honor!
+    text: "\u4ECA\u665A PuppleBob\u3001YellowBob \u8FD8\u6709\u6211\u6253\u7B97\u5728\u6751\u91CC\u529E\u4E00\u573A\u7BDD\u706B\u665A\u5BB4\uFF0C\u4F60\u4E5F\u4E00\u8D77\u6765\u5427\uFF01"
   options:
-  - optionText: Count me in!
+  - optionText: "\u592A\u68D2\u4E86\uFF0C\u7B97\u6211\u4E00\u4E2A\uFF01"
     nextDialogue: {fileID: 0}
   requiredNPCs: []
   requiredDialogues:

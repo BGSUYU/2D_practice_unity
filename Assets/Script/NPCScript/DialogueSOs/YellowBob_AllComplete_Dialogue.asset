@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
-    text: Word travels fast around here! I heard you finished talking with both PuppleBob
-      and BuleBob.
+    text: "\u6D88\u606F\u4F20\u5F97\u771F\u5FEB\uFF01\u542C\u8BF4\u4F60\u5DF2\u7ECF\u628A
+      PuppleBob \u548C BuleBob \u7684\u5BF9\u8BDD\u5168\u90FD\u5B8C\u6210\u4E86\u3002"
   - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
-    text: I'm glad I told you my name! Welcome to the Bob brothers' inner circle,
-      traveler!
+    text: "\u771F\u5E86\u5E78\u628A\u540D\u5B57\u544A\u8BC9\u4E86\u4F60\uFF0C\u6B22\u8FCE\u52A0\u5165\u6211\u4EEC
+      Bob \u4E09\u5144\u5F1F\u7684\u631A\u53CB\u5708\uFF0C\u65C5\u4EBA\uFF01"
   options:
-  - optionText: Glad to be part of it!
+  - optionText: "\u5F88\u8363\u5E78\u6210\u4E3A\u4F60\u4EEC\u7684\u670B\u53CB\uFF01"
     nextDialogue: {fileID: 0}
   requiredNPCs: []
   requiredDialogues:
