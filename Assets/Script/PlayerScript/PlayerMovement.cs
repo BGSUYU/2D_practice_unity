@@ -77,7 +77,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        if (Time.timeScale == 0f)
+        if (GameManager.IsPaused || GameManager.IsTransitioningScene)
         {
             return;
         }

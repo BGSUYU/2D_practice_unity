@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf812afcf55234003a0459ee3eea38ff, type: 3}
+  m_Name: BuleBob_Mushroom_Dialogue
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker: {fileID: 11400000, guid: 416110d685e0c47c599925f571eeb1fa, type: 2}
+    text: Whoa! Are those 5 fresh Mushrooms in your pack? They smell amazing!
+  - speaker: {fileID: 11400000, guid: 416110d685e0c47c599925f571eeb1fa, type: 2}
+    text: I've been trying to gather Mushrooms for the village stew all day. Mind
+      sharing 5 of them with me?
+  options:
+  - optionText: Sure, take 5 Mushrooms!
+    nextDialogue: {fileID: 11400000, guid: 25df334e9fad24bf889a6d7d1c129147, type: 2}
+  - optionText: Maybe later, I'll keep them.
+    nextDialogue: {fileID: 0}
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredLocations: []
+  forbiddenLocations: []
+  requiredItems:
+  - item: {fileID: 11400000, guid: 09800db5f354a4305be05c22a978fa7c, type: 2}
+    requiredQuantity: 5
+  forbiddenItems: []
+  requiredFlags: []
+  grantFlagsOnComplete: []
+  consumeItemsOnComplete: []

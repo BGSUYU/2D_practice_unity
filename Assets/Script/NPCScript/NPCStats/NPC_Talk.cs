@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -8,20 +9,23 @@ using UnityEngine.Events;
 ///   2. 玩家按下交互键（默认 InputManager 中的 Interact / E 键）时触发交互事件
 ///   3. 禁用时自动隐藏交互提示并重置对话状态，供 NPC 状态管理器切回巡逻或漫游
 /// </summary>
-[RequireComponent(typeof(Rigidbody2D))]
-public class NPC_Talk : MonoBehaviour
+public class NPC_Talk : NPCStateBehaviour
 {
-    private const string IdleAnimationState = "Idle";
     private const string PlayerInRangeParam = "playerInRange";
 
     [Header("对话数据")]
+    [Tooltip("默认/保底对话（当 conversations 为空或均未满足条件时使用）")]
     public DialogueSOs dialogueSO;
+    [Tooltip("条件对话列表（按阶段顺序排列，优先触发最后一个满足条件的对话）")]
+    public List<DialogueSOs> conversations = new List<DialogueSOs>();
 
     [Header("交互设置")]
     [Tooltip("Input Manager 中的交互按键名称（与 ShopKeeper 一致，默认为 Interact / E）")]
     public string interactButtonName = "Interact";
     [Tooltip("等待交互与对话期间是否自动面向玩家")]
     public bool facePlayerWhileTalking = true;
+    [Tooltip("处于对话状态（等待交互及对话中）时冻结 NPC 物理位置，防止被玩家推动（version0.0.0.2 默认关闭以保留可推动物理交互）")]
+    public bool preventPushWhileTalking = false;
 
     [Header("交互提示（可选）")]
     public Animator interactAnim;
@@ -32,12 +36,11 @@ public class NPC_Talk : MonoBehaviour
 
     public event Action<NPC_Talk> OnInteractRequested;
 
-    private Rigidbody2D rb;
-    private Animator anim;
-    private SpriteRenderer spriteRenderer;
     private NPC npcManager;
     private Transform playerTarget;
     private bool isTalking;
+    private RigidbodyConstraints2D savedConstraints = RigidbodyConstraints2D.FreezeRotation;
+    private bool isPositionLocked;
 
     public bool IsTalking => isTalking;
     public Transform PlayerTarget => playerTarget;
@@ -59,13 +62,10 @@ public class NPC_Talk : MonoBehaviour
         }
     }
 
-    private void Awake()
+    protected override void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        base.Awake();
         npcManager = GetComponent<NPC>();
-        Transform spriteTransform = transform.Find("Sprite");
-        anim = spriteTransform != null ? spriteTransform.GetComponent<Animator>() : GetComponentInChildren<Animator>();
-        spriteRenderer = spriteTransform != null ? spriteTransform.GetComponent<SpriteRenderer>() : GetComponentInChildren<SpriteRenderer>();
 
         if (interactAnim == null)
         {
@@ -78,20 +78,22 @@ public class NPC_Talk : MonoBehaviour
 
         if (rb != null)
         {
-            rb.gravityScale = 0f;
-            rb.freezeRotation = true;
+            savedConstraints = rb.constraints;
         }
     }
 
     private void OnEnable()
     {
-        StopMovement();
-
-        if (anim != null)
+        if (preventPushWhileTalking)
         {
-            anim.Play(IdleAnimationState);
+            SetPositionLocked(true);
+        }
+        else
+        {
+            StopMovement();
         }
 
+        PlayAnimation(IdleAnimationState, forceReplay: true);
         FacePlayer();
         SetPromptVisible(true);
         SyncTalkTargetRegistration();
@@ -99,25 +101,38 @@ public class NPC_Talk : MonoBehaviour
 
     private void OnDisable()
     {
-        DialogueManager manager = ResolveDialogueManager();
+        DialogueManager manager = GameManager.Instance != null && GameManager.Instance.Dialogue != null
+            ? GameManager.Instance.Dialogue
+            : DialogueManager.Instance;
         if (manager != null)
         {
             manager.UnregisterTalkTarget(this);
         }
 
+        SetPositionLocked(false);
         isTalking = false;
+        ResetAnimationStateCache();
         SetPromptVisible(false);
     }
 
     private void FixedUpdate()
     {
-        // 等待交互与对话期间保持静止，避免物理滑行
+        // 等待交互与对话期间保持静止并锁定物理位移，防止滑行或被玩家推动
+        if (preventPushWhileTalking && !isPositionLocked)
+        {
+            SetPositionLocked(true);
+        }
+        else if (!preventPushWhileTalking && isPositionLocked)
+        {
+            SetPositionLocked(false);
+        }
+
         StopMovement();
     }
 
     private void Update()
     {
-        if (Time.timeScale == 0f)
+        if (GameManager.IsPaused || GameManager.IsTransitioningScene)
         {
             return;
         }
@@ -135,6 +150,28 @@ public class NPC_Talk : MonoBehaviour
         {
             Interact();
         }
+    }
+
+    public DialogueSOs GetDialogueToPlay()
+    {
+        if (conversations != null && conversations.Count > 0)
+        {
+            for (int i = conversations.Count - 1; i >= 0; i--)
+            {
+                DialogueSOs candidate = conversations[i];
+                if (candidate != null && candidate.IsConditionMet())
+                {
+                    return candidate;
+                }
+            }
+        }
+
+        if (dialogueSO != null && dialogueSO.IsConditionMet())
+        {
+            return dialogueSO;
+        }
+
+        return dialogueSO;
     }
 
     public void SetInteractTarget(Transform target)
@@ -169,7 +206,7 @@ public class NPC_Talk : MonoBehaviour
         StopMovement();
         FacePlayer();
 
-        DialogueManager manager = ResolveDialogueManager();
+        DialogueManager manager = GameManager.GetDialogue();
         if (manager != null)
         {
             manager.InteractFromTalkTarget(this);
@@ -189,7 +226,7 @@ public class NPC_Talk : MonoBehaviour
 
     private void SyncTalkTargetRegistration()
     {
-        DialogueManager manager = ResolveDialogueManager();
+        DialogueManager manager = GameManager.GetDialogue();
         if (manager == null)
         {
             return;
@@ -205,26 +242,35 @@ public class NPC_Talk : MonoBehaviour
         }
     }
 
-    private static DialogueManager ResolveDialogueManager()
-    {
-        if (DialogueManager.Instance != null)
-        {
-            return DialogueManager.Instance;
-        }
-
-        return FindFirstObjectByType<DialogueManager>(FindObjectsInactive.Include);
-    }
-
     public void EndTalk()
     {
         isTalking = false;
     }
 
-    private void StopMovement()
+    private void SetPositionLocked(bool locked)
     {
-        if (rb != null)
+        if (rb == null)
         {
-            rb.velocity = Vector2.zero;
+            return;
+        }
+
+        if (locked)
+        {
+            if (!isPositionLocked)
+            {
+                savedConstraints = (rb.constraints & ~(RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezePositionY))
+                    | RigidbodyConstraints2D.FreezeRotation;
+                isPositionLocked = true;
+            }
+
+            StopMovement();
+            rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+        else if (isPositionLocked)
+        {
+            isPositionLocked = false;
+            rb.constraints = savedConstraints;
+            StopMovement();
         }
     }
 
@@ -235,21 +281,7 @@ public class NPC_Talk : MonoBehaviour
             return;
         }
 
-        float deltaX = playerTarget.position.x - transform.position.x;
-        if (Mathf.Abs(deltaX) < 0.01f)
-        {
-            return;
-        }
-
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.flipX = deltaX < 0f;
-            return;
-        }
-
-        Vector3 scale = transform.localScale;
-        scale.x = Mathf.Abs(scale.x) * (deltaX < 0f ? -1f : 1f);
-        transform.localScale = scale;
+        UpdateFacing(playerTarget.position.x - transform.position.x);
     }
 
     private void SetPromptVisible(bool visible)

@@ -23,7 +23,6 @@ public class ShopKeeper : MonoBehaviour
 
     private bool playerInRange;
     private bool isShopOpen;
-    private float timeScaleBeforeOpening = 1f;
 
     public bool IsShopOpen => isShopOpen;
 
@@ -47,13 +46,10 @@ public class ShopKeeper : MonoBehaviour
 
     private void ResolveShopManager()
     {
-        if (ShopManager.Instance != null && shopManager != ShopManager.Instance)
+        ShopManager resolved = GameManager.GetShop();
+        if (resolved != null)
         {
-            shopManager = ShopManager.Instance;
-        }
-        else if (shopManager == null)
-        {
-            shopManager = FindFirstObjectByType<ShopManager>(FindObjectsInactive.Include);
+            shopManager = resolved;
         }
     }
 
@@ -103,16 +99,14 @@ public class ShopKeeper : MonoBehaviour
             return;
         }
 
-        // 与属性面板、技能树互斥，避免同时打开多个暂停菜单。
-        if (!SkillTreeManager.TryAcquireMenu(this))
+        // 由 GameManager 统一管理菜单互斥与游戏暂停，避免同时打开多个模态面板。
+        if (!GameManager.TryAcquireMenu(this, true))
         {
             return;
         }
 
         CurrentShopKeeper = this;
         isShopOpen = true;
-        timeScaleBeforeOpening = Time.timeScale;
-        Time.timeScale = 0f;
 
         if (portraitController != null)
         {
@@ -144,8 +138,7 @@ public class ShopKeeper : MonoBehaviour
             shopManager.SetShopUIVisible(false);
         }
 
-        Time.timeScale = timeScaleBeforeOpening;
-        SkillTreeManager.ReleaseMenu(this);
+        GameManager.ReleaseMenu(this);
 
         if (CurrentShopKeeper == this)
         {

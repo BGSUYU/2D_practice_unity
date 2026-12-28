@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf812afcf55234003a0459ee3eea38ff, type: 3}
+  m_Name: YellowBob_Plains_Dialogue
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
+    text: Whoa, you ventured out across the northern Plains? Watch out for those
+      torch goblins!
+  - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
+    text: Not many travelers wander that far north. I'm YellowBob! Let me know if
+      you check out the Castle Front too!
+  options:
+  - optionText: Those plains were wide open!
+    nextDialogue: {fileID: 0}
+  - optionText: Tell me about the Castle.
+    nextDialogue: {fileID: 11400000, guid: cddc145a1c03e4f10a8a9a5b98d79bcb, type: 2}
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredLocations:
+  - {fileID: 11400000, guid: edb12155108e244dbb9c4b24fc26d5f6, type: 2}
+  forbiddenLocations: []
+  requiredFlags: []
+  grantFlagsOnComplete: []
