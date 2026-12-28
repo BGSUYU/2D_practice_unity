@@ -28,6 +28,11 @@ public class PlayerChangeEquipment : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.IsPaused || GameManager.IsTransitioningScene)
+        {
+            return;
+        }
+
         if (playerCombat != null && playerBow != null && Input.GetButtonDown("ToggleChange"))
         {
             SetActiveEquipment(playerCombat.enabled);

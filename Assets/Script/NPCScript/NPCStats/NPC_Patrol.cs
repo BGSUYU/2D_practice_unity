@@ -7,12 +7,8 @@ using UnityEngine;
 ///   2. 根据水平移动方向自动翻转子物体 Sprite 的左右朝向
 ///   3. 到达巡逻点后停下并播放 Idle 动画，等待 pauseDuration 后切换至下一个巡逻点
 /// </summary>
-[RequireComponent(typeof(Rigidbody2D))]
-public class NPC_Patrol : MonoBehaviour
+public class NPC_Patrol : NPCStateBehaviour
 {
-    private const string IdleAnimationState = "Idle";
-    private const string WalkAnimationState = "Walk";
-
     [Header("巡逻点设置")]
     [Tooltip("按顺序循环移动的世界坐标巡逻点")]
     public Vector2[] patrolPoints;
@@ -22,34 +18,15 @@ public class NPC_Patrol : MonoBehaviour
     [Min(0f)] public float pauseDuration = 1.5f;
     [Min(0.01f)] public float arrivalThreshold = 0.1f;
 
-    private Rigidbody2D rb;
-    private Animator anim;
-    private SpriteRenderer spriteRenderer;
-
     private int currentPatrolIndex;
     private Vector2 target;
     private bool isPaused;
     private bool reachedSinglePoint;
-    private string currentAnimState;
     private Coroutine pauseRoutine;
 
     public int CurrentPatrolIndex => currentPatrolIndex;
     public Vector2 CurrentTarget => target;
     public bool IsPaused => isPaused;
-
-    private void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
-        Transform spriteTransform = transform.Find("Sprite");
-        anim = spriteTransform != null ? spriteTransform.GetComponent<Animator>() : GetComponentInChildren<Animator>();
-        spriteRenderer = spriteTransform != null ? spriteTransform.GetComponent<SpriteRenderer>() : GetComponentInChildren<SpriteRenderer>();
-
-        if (rb != null)
-        {
-            rb.gravityScale = 0f;
-            rb.freezeRotation = true;
-        }
-    }
 
     private void OnEnable()
     {
@@ -61,7 +38,7 @@ public class NPC_Patrol : MonoBehaviour
         StopPauseRoutine();
         isPaused = false;
         reachedSinglePoint = false;
-        currentAnimState = null;
+        ResetAnimationStateCache();
 
         if (!HasValidPatrolPoints())
         {
@@ -79,7 +56,7 @@ public class NPC_Patrol : MonoBehaviour
     {
         StopPauseRoutine();
         isPaused = false;
-        currentAnimState = null;
+        ResetAnimationStateCache();
         StopMovement();
     }
 
@@ -143,14 +120,6 @@ public class NPC_Patrol : MonoBehaviour
         return patrolPoints != null && patrolPoints.Length > 0;
     }
 
-    private void StopMovement()
-    {
-        if (rb != null)
-        {
-            rb.velocity = Vector2.zero;
-        }
-    }
-
     private void StopPauseRoutine()
     {
         if (pauseRoutine != null)
@@ -158,40 +127,6 @@ public class NPC_Patrol : MonoBehaviour
             StopCoroutine(pauseRoutine);
             pauseRoutine = null;
         }
-    }
-
-    private void UpdateFacing(float directionX)
-    {
-        if (Mathf.Abs(directionX) < 0.01f)
-        {
-            return;
-        }
-
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.flipX = directionX < 0f;
-            return;
-        }
-
-        Vector3 scale = transform.localScale;
-        scale.x = Mathf.Abs(scale.x) * (directionX < 0f ? -1f : 1f);
-        transform.localScale = scale;
-    }
-
-    private void PlayAnimation(string stateName)
-    {
-        if (anim == null)
-        {
-            return;
-        }
-
-        if (currentAnimState == stateName && anim.GetCurrentAnimatorStateInfo(0).IsName(stateName))
-        {
-            return;
-        }
-
-        anim.Play(stateName);
-        currentAnimState = stateName;
     }
 
     private void OnDrawGizmosSelected()

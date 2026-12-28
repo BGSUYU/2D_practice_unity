@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf812afcf55234003a0459ee3eea38ff, type: 3}
+  m_Name: BuleBob_MushroomGiven_Dialogue
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker: {fileID: 11400000, guid: 416110d685e0c47c599925f571eeb1fa, type: 2}
+    text: "\u592A\u68D2\u4E86\uFF01\u975E\u5E38\u611F\u8C22\u4F60\u7684 5 \u4E2A\u8611\u83C7\uFF0C\u65C5\u4EBA\uFF01"
+  - speaker: {fileID: 11400000, guid: 416110d685e0c47c599925f571eeb1fa, type: 2}
+    text: "\u8FD9\u4E0B\u80AF\u5B9A\u80FD\u505A\u51FA\u6751\u91CC\u6700\u7F8E\u5473\u7684\u7096\u83DC\u4E86\uFF0C\u4EE5\u540E\u968F\u65F6\u6765\u627E\u6211\u73A9\uFF01"
+  options:
+  - optionText: "\u795D\u4F60\u7096\u83DC\u987A\u5229\uFF0CBuleBob\uFF01"
+    nextDialogue: {fileID: 0}
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredLocations: []
+  forbiddenLocations: []
+  requiredItems: []
+  forbiddenItems: []
+  requiredFlags: []
+  grantFlagsOnComplete:
+  - BuleBob_GaveMushrooms
+  consumeItemsOnComplete:
+  - item: {fileID: 11400000, guid: 09800db5f354a4305be05c22a978fa7c, type: 2}
+    requiredQuantity: 5

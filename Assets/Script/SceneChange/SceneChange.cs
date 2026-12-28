@@ -32,11 +32,23 @@ public class SceneChange : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (isTransitioning || collision == null || !collision.CompareTag(playerTag))
+        if (isTransitioning || GameManager.IsTransitioningScene || collision == null || !collision.CompareTag(playerTag))
         {
             return;
         }
 
+        // 优先交由 GameManager 统一执行切换（自动关闭对话/商店、释放菜单锁与防重入）。
+        if (GameManager.Instance != null)
+        {
+            if (GameManager.Instance.TransitionToScene(sceneToLoad, newPlayerPosition, collision.transform, fadeAnim, fadeTime))
+            {
+                isTransitioning = true;
+            }
+
+            return;
+        }
+
+        // 独立测试场景中无 GameManager 时的回退逻辑。
         if (string.IsNullOrWhiteSpace(sceneToLoad))
         {
             Debug.LogWarning($"[SceneChange] '{name}' 未配置目标场景名称 sceneToLoad。", this);
@@ -51,7 +63,7 @@ public class SceneChange : MonoBehaviour
 
         player = collision.transform;
         isTransitioning = true;
-        Time.timeScale = 1f;
+        GameManager.ForceReleaseMenuLock();
 
         if (fadeAnim != null)
         {
@@ -79,7 +91,7 @@ public class SceneChange : MonoBehaviour
 
     private IEnumerator DelayFade()
     {
-        yield return new WaitForSeconds(fadeTime);
+        yield return new WaitForSecondsRealtime(fadeTime);
         MovePlayerToTargetPosition();
         SceneManager.LoadScene(sceneToLoad);
     }

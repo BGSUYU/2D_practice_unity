@@ -8,8 +8,7 @@ using UnityEngine;
 ///   3. 到达目标点或碰到障碍物后停顿并播放 Idle 动画，随后重新选取新的随机目标点
 ///   4. 在 Scene 视图中绘制矩形或圆形 Gizmo 表示漫游范围
 /// </summary>
-[RequireComponent(typeof(Rigidbody2D))]
-public class NPC_Wander : MonoBehaviour
+public class NPC_Wander : NPCStateBehaviour
 {
     public enum WanderAreaShape
     {
@@ -17,8 +16,6 @@ public class NPC_Wander : MonoBehaviour
         Circle
     }
 
-    private const string IdleAnimationState = "Idle";
-    private const string WalkAnimationState = "Walk";
     private const int CircleGizmoSegments = 48;
 
     [Header("漫游范围设置")]
@@ -43,15 +40,10 @@ public class NPC_Wander : MonoBehaviour
     public bool alwaysDrawGizmos = false;
     public Color gizmoColor = new Color(0.2f, 0.9f, 0.4f, 0.95f);
 
-    private Rigidbody2D rb;
-    private Animator anim;
-    private SpriteRenderer spriteRenderer;
-
     private Vector2 originPosition;
     private bool hasOrigin;
     private Vector2 target;
     private bool isPaused;
-    private string currentAnimState;
     private Coroutine pauseRoutine;
 
     public Vector2 AreaCenter => hasOrigin ? originPosition : (Vector2)transform.position + areaOffset;
@@ -65,21 +57,11 @@ public class NPC_Wander : MonoBehaviour
         circleRadius = Mathf.Max(0.1f, circleRadius);
     }
 
-    private void Awake()
+    protected override void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
-        Transform spriteTransform = transform.Find("Sprite");
-        anim = spriteTransform != null ? spriteTransform.GetComponent<Animator>() : GetComponentInChildren<Animator>();
-        spriteRenderer = spriteTransform != null ? spriteTransform.GetComponent<SpriteRenderer>() : GetComponentInChildren<SpriteRenderer>();
-
+        base.Awake();
         originPosition = (Vector2)transform.position + areaOffset;
         hasOrigin = true;
-
-        if (rb != null)
-        {
-            rb.gravityScale = 0f;
-            rb.freezeRotation = true;
-        }
     }
 
     private void OnEnable()
@@ -97,7 +79,7 @@ public class NPC_Wander : MonoBehaviour
 
         StopPauseRoutine();
         isPaused = false;
-        currentAnimState = null;
+        ResetAnimationStateCache();
         target = GetRandomTarget();
         PlayAnimation(WalkAnimationState);
     }
@@ -106,7 +88,7 @@ public class NPC_Wander : MonoBehaviour
     {
         StopPauseRoutine();
         isPaused = false;
-        currentAnimState = null;
+        ResetAnimationStateCache();
         StopMovement();
     }
 
@@ -211,14 +193,6 @@ public class NPC_Wander : MonoBehaviour
         return bestCandidate;
     }
 
-    private void StopMovement()
-    {
-        if (rb != null)
-        {
-            rb.velocity = Vector2.zero;
-        }
-    }
-
     private void StopPauseRoutine()
     {
         if (pauseRoutine != null)
@@ -226,40 +200,6 @@ public class NPC_Wander : MonoBehaviour
             StopCoroutine(pauseRoutine);
             pauseRoutine = null;
         }
-    }
-
-    private void UpdateFacing(float directionX)
-    {
-        if (Mathf.Abs(directionX) < 0.01f)
-        {
-            return;
-        }
-
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.flipX = directionX < 0f;
-            return;
-        }
-
-        Vector3 scale = transform.localScale;
-        scale.x = Mathf.Abs(scale.x) * (directionX < 0f ? -1f : 1f);
-        transform.localScale = scale;
-    }
-
-    private void PlayAnimation(string stateName)
-    {
-        if (anim == null)
-        {
-            return;
-        }
-
-        if (currentAnimState == stateName && anim.GetCurrentAnimatorStateInfo(0).IsName(stateName))
-        {
-            return;
-        }
-
-        anim.Play(stateName);
-        currentAnimState = stateName;
     }
 
     private void OnDrawGizmos()

@@ -14,7 +14,6 @@ public class StatsUI : MonoBehaviour
 
     private GraphicRaycaster statsRaycaster;
     private bool statsOpen;
-    private float timeScaleBeforeOpening = 1f;
 
     public bool IsOpen => statsOpen;
 
@@ -53,19 +52,21 @@ public class StatsUI : MonoBehaviour
         UpdateStatsAll();
     }
 
+    public void Close()
+    {
+        if (statsOpen)
+        {
+            SetOpen(false);
+        }
+    }
+
     private void SetOpen(bool open)
     {
         if (open)
         {
-            if (!statsOpen)
+            if (!statsOpen && !GameManager.TryAcquireMenu(this, true))
             {
-                if (!SkillTreeManager.TryAcquireMenu(this))
-                {
-                    return;
-                }
-
-                timeScaleBeforeOpening = Time.timeScale;
-                Time.timeScale = 0f;
+                return;
             }
 
             statsOpen = true;
@@ -74,8 +75,7 @@ public class StatsUI : MonoBehaviour
         {
             if (statsOpen)
             {
-                SkillTreeManager.ReleaseMenu(this);
-                Time.timeScale = timeScaleBeforeOpening;
+                GameManager.ReleaseMenu(this);
             }
 
             statsOpen = false;

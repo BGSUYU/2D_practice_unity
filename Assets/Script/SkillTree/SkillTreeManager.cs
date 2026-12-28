@@ -8,8 +8,6 @@ public class SkillTreeManager : MonoBehaviour
 {
     public static SkillTreeManager Instance { get; private set; }
 
-    private static object openMenuOwner;
-
     [Header("Skill Points")]
     [Min(0)] public int skillPoints = 10;
     public TMP_Text skillPointText;
@@ -21,27 +19,17 @@ public class SkillTreeManager : MonoBehaviour
     private readonly List<SkillSlot> skillSlots = new List<SkillSlot>();
     private GraphicRaycaster skillRaycaster;
     private bool skillTreeOpen;
-    private float timeScaleBeforeOpening = 1f;
 
     public bool IsOpen => skillTreeOpen;
 
     public static bool TryAcquireMenu(object requester)
     {
-        if (openMenuOwner != null && !ReferenceEquals(openMenuOwner, requester))
-        {
-            return false;
-        }
-
-        openMenuOwner = requester;
-        return true;
+        return GameManager.TryAcquireMenu(requester, true);
     }
 
     public static void ReleaseMenu(object requester)
     {
-        if (ReferenceEquals(openMenuOwner, requester))
-        {
-            openMenuOwner = null;
-        }
+        GameManager.ReleaseMenu(requester);
     }
 
     private void Awake()
@@ -117,15 +105,9 @@ public class SkillTreeManager : MonoBehaviour
     {
         if (open)
         {
-            if (!skillTreeOpen)
+            if (!skillTreeOpen && !GameManager.TryAcquireMenu(this, true))
             {
-                if (!TryAcquireMenu(this))
-                {
-                    return;
-                }
-
-                timeScaleBeforeOpening = Time.timeScale;
-                Time.timeScale = 0f;
+                return;
             }
 
             skillTreeOpen = true;
@@ -134,8 +116,7 @@ public class SkillTreeManager : MonoBehaviour
         {
             if (skillTreeOpen)
             {
-                ReleaseMenu(this);
-                Time.timeScale = timeScaleBeforeOpening;
+                GameManager.ReleaseMenu(this);
             }
 
             skillTreeOpen = false;

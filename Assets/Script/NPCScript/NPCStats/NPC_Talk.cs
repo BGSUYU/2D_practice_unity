@@ -9,10 +9,8 @@ using UnityEngine.Events;
 ///   2. 玩家按下交互键（默认 InputManager 中的 Interact / E 键）时触发交互事件
 ///   3. 禁用时自动隐藏交互提示并重置对话状态，供 NPC 状态管理器切回巡逻或漫游
 /// </summary>
-[RequireComponent(typeof(Rigidbody2D))]
-public class NPC_Talk : MonoBehaviour
+public class NPC_Talk : NPCStateBehaviour
 {
-    private const string IdleAnimationState = "Idle";
     private const string PlayerInRangeParam = "playerInRange";
 
     [Header("对话数据")]
@@ -38,9 +36,6 @@ public class NPC_Talk : MonoBehaviour
 
     public event Action<NPC_Talk> OnInteractRequested;
 
-    private Rigidbody2D rb;
-    private Animator anim;
-    private SpriteRenderer spriteRenderer;
     private NPC npcManager;
     private Transform playerTarget;
     private bool isTalking;
@@ -67,13 +62,10 @@ public class NPC_Talk : MonoBehaviour
         }
     }
 
-    private void Awake()
+    protected override void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        base.Awake();
         npcManager = GetComponent<NPC>();
-        Transform spriteTransform = transform.Find("Sprite");
-        anim = spriteTransform != null ? spriteTransform.GetComponent<Animator>() : GetComponentInChildren<Animator>();
-        spriteRenderer = spriteTransform != null ? spriteTransform.GetComponent<SpriteRenderer>() : GetComponentInChildren<SpriteRenderer>();
 
         if (interactAnim == null)
         {
@@ -86,8 +78,6 @@ public class NPC_Talk : MonoBehaviour
 
         if (rb != null)
         {
-            rb.gravityScale = 0f;
-            rb.freezeRotation = true;
             savedConstraints = rb.constraints;
         }
     }
@@ -103,11 +93,7 @@ public class NPC_Talk : MonoBehaviour
             StopMovement();
         }
 
-        if (anim != null)
-        {
-            anim.Play(IdleAnimationState);
-        }
-
+        PlayAnimation(IdleAnimationState, forceReplay: true);
         FacePlayer();
         SetPromptVisible(true);
         SyncTalkTargetRegistration();
@@ -115,7 +101,9 @@ public class NPC_Talk : MonoBehaviour
 
     private void OnDisable()
     {
-        DialogueManager manager = ResolveDialogueManager();
+        DialogueManager manager = GameManager.Instance != null && GameManager.Instance.Dialogue != null
+            ? GameManager.Instance.Dialogue
+            : DialogueManager.Instance;
         if (manager != null)
         {
             manager.UnregisterTalkTarget(this);
@@ -123,6 +111,7 @@ public class NPC_Talk : MonoBehaviour
 
         SetPositionLocked(false);
         isTalking = false;
+        ResetAnimationStateCache();
         SetPromptVisible(false);
     }
 
@@ -143,7 +132,7 @@ public class NPC_Talk : MonoBehaviour
 
     private void Update()
     {
-        if (Time.timeScale == 0f)
+        if (GameManager.IsPaused || GameManager.IsTransitioningScene)
         {
             return;
         }
@@ -217,7 +206,7 @@ public class NPC_Talk : MonoBehaviour
         StopMovement();
         FacePlayer();
 
-        DialogueManager manager = ResolveDialogueManager();
+        DialogueManager manager = GameManager.GetDialogue();
         if (manager != null)
         {
             manager.InteractFromTalkTarget(this);
@@ -237,7 +226,7 @@ public class NPC_Talk : MonoBehaviour
 
     private void SyncTalkTargetRegistration()
     {
-        DialogueManager manager = ResolveDialogueManager();
+        DialogueManager manager = GameManager.GetDialogue();
         if (manager == null)
         {
             return;
@@ -251,16 +240,6 @@ public class NPC_Talk : MonoBehaviour
         {
             manager.UnregisterTalkTarget(this);
         }
-    }
-
-    private static DialogueManager ResolveDialogueManager()
-    {
-        if (DialogueManager.Instance != null)
-        {
-            return DialogueManager.Instance;
-        }
-
-        return FindFirstObjectByType<DialogueManager>(FindObjectsInactive.Include);
     }
 
     public void EndTalk()
@@ -295,15 +274,6 @@ public class NPC_Talk : MonoBehaviour
         }
     }
 
-    private void StopMovement()
-    {
-        if (rb != null)
-        {
-            rb.velocity = Vector2.zero;
-            rb.angularVelocity = 0f;
-        }
-    }
-
     private void FacePlayer()
     {
         if (playerTarget == null)
@@ -311,21 +281,7 @@ public class NPC_Talk : MonoBehaviour
             return;
         }
 
-        float deltaX = playerTarget.position.x - transform.position.x;
-        if (Mathf.Abs(deltaX) < 0.01f)
-        {
-            return;
-        }
-
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.flipX = deltaX < 0f;
-            return;
-        }
-
-        Vector3 scale = transform.localScale;
-        scale.x = Mathf.Abs(scale.x) * (deltaX < 0f ? -1f : 1f);
-        transform.localScale = scale;
+        UpdateFacing(playerTarget.position.x - transform.position.x);
     }
 
     private void SetPromptVisible(bool visible)

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf812afcf55234003a0459ee3eea38ff, type: 3}
+  m_Name: YellowBob_CastleFront_Dialogue
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
+    text: "\u563F\uFF01\u6211\u521A\u624D\u770B\u5230\u4F60\u8D70\u5230\u57CE\u5821\u95E8\u524D\u7684\u5E7F\u573A\u4E0A\u53BB\u4E86\uFF01"
+  - speaker: {fileID: 11400000, guid: f71502c054eb54eea93fb2a25149deb9, type: 2}
+    text: "\u4E0A\u9762\u7684\u98CE\u666F\u5F88\u9707\u64BC\u5427\uFF1F\u770B\u4F60\u8FD9\u4E48\u7231\u63A2\u9669\uFF0C\u6211\u5C31\u544A\u8BC9\u4F60\u540D\u5B57\u5427\u2014\u2014\u6211\u53EB
+      YellowBob\uFF01\u4F60\u53BB\u8FC7\u5317\u4FA7\u5E73\u539F\u4E86\u5417\uFF1F"
+  options:
+  - optionText: "\u90A3\u5EA7\u57CE\u5821\u592A\u58EE\u89C2\u4E86\uFF01"
+    nextDialogue: {fileID: 0}
+  requiredNPCs: []
+  requiredDialogues: []
+  forbiddenDialogues: []
+  requiredLocations:
+  - {fileID: 11400000, guid: 441056baecfd64781bfb5d4868febf40, type: 2}
+  forbiddenLocations: []
+  requiredItems: []
+  forbiddenItems: []
+  requiredFlags: []
+  grantFlagsOnComplete: []
+  consumeItemsOnComplete: []
