@@ -52,6 +52,7 @@ public class DialogueManager : MonoBehaviour
     private float timeScaleBeforeDialogue = 1f;
     private bool acquiredMenuLock;
     private int lastInteractFrame = -1;
+    private bool hasRecordedCurrentNodeCompletion;
 
     private readonly List<NPC_Talk> talkTargetsInRange = new List<NPC_Talk>();
     private NPC_Talk activeTalkTarget;
@@ -73,6 +74,10 @@ public class DialogueManager : MonoBehaviour
 
         Instance = this;
         defaultDialogue = currentDialogue;
+        if (GetComponent<DialogueHistoryTracker>() == null && DialogueHistoryTracker.Instance == null)
+        {
+            gameObject.AddComponent<DialogueHistoryTracker>();
+        }
         AutoResolveReferences();
         rootRaycaster = GetComponent<GraphicRaycaster>();
 
@@ -232,10 +237,10 @@ public class DialogueManager : MonoBehaviour
 
     private void BeginDialogueForTarget(NPC_Talk target)
     {
-        DialogueSOs dialogueToStart = target.dialogueSO != null ? target.dialogueSO : currentDialogue;
+        DialogueSOs dialogueToStart = target.GetDialogueToPlay() ?? currentDialogue;
         if (dialogueToStart == null)
         {
-            Debug.LogWarning($"[DialogueManager] '{target.name}' 未分配 DialogueSOs，且 DialogueManager.currentDialogue 为空。", target);
+            Debug.LogWarning($"[DialogueManager] '{target.name}' 未分配满足条件的 DialogueSOs，且 DialogueManager.currentDialogue 为空。", target);
             return;
         }
 
@@ -336,6 +341,7 @@ public class DialogueManager : MonoBehaviour
         currentDialogue = dialogueSO;
         dialogueIndex = 0;
         isDialogueActive = true;
+        hasRecordedCurrentNodeCompletion = false;
         lastInteractFrame = Time.frameCount;
 
         SetDialogueUIVisible(true);
@@ -385,6 +391,16 @@ public class DialogueManager : MonoBehaviour
 
         DialogueLine line = currentDialogue.lines[dialogueIndex];
         dialogueIndex++;
+
+        if (line != null && line.speaker != null)
+        {
+            DialogueHistoryTracker.Instance?.RecordNPC(line.speaker);
+        }
+
+        if (dialogueIndex >= currentDialogue.lines.Length)
+        {
+            RecordCurrentNodeCompletion();
+        }
 
         if (actorName != null)
         {
@@ -601,6 +617,30 @@ public class DialogueManager : MonoBehaviour
         acquiredMenuLock = false;
         Time.timeScale = timeScaleBeforeDialogue;
         SkillTreeManager.ReleaseMenu(this);
+    }
+
+    private void RecordCurrentNodeCompletion()
+    {
+        if (hasRecordedCurrentNodeCompletion || currentDialogue == null)
+        {
+            return;
+        }
+
+        hasRecordedCurrentNodeCompletion = true;
+        DialogueHistoryTracker tracker = DialogueHistoryTracker.Instance;
+        if (tracker == null)
+        {
+            return;
+        }
+
+        tracker.RecordDialogue(currentDialogue);
+        if (currentDialogue.grantFlagsOnComplete != null)
+        {
+            for (int i = 0; i < currentDialogue.grantFlagsOnComplete.Length; i++)
+            {
+                tracker.SetFlag(currentDialogue.grantFlagsOnComplete[i]);
+            }
+        }
     }
 
     private static bool HasValidOptions(DialogueSOs dialogue)

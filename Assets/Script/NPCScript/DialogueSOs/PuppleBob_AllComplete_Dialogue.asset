@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf812afcf55234003a0459ee3eea38ff, type: 3}
+  m_Name: PuppleBob_AllComplete_Dialogue
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker: {fileID: 11400000, guid: 6e6502d04d1fc45cbb92316f9ca6014e, type: 2}
+    text: You found BuleBob and delivered my message? Awesome job, traveler!
+  - speaker: {fileID: 11400000, guid: 6e6502d04d1fc45cbb92316f9ca6014e, type: 2}
+    text: Now that you've finished talking with both of us, you're an official friend
+      of the Bob crew!
+  options:
+  - optionText: Happy to help!
+    nextDialogue: {fileID: 0}
+  requiredNPCs: []
+  requiredDialogues:
+  - {fileID: 11400000, guid: c3e453cc1b89c46f78161cc169d0b643, type: 2}
+  - {fileID: 11400000, guid: b89cffbed36e546eaabb00b57f9ab84e, type: 2}
+  forbiddenDialogues: []
+  requiredFlags: []
+  grantFlagsOnComplete: []

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -15,7 +16,10 @@ public class NPC_Talk : MonoBehaviour
     private const string PlayerInRangeParam = "playerInRange";
 
     [Header("对话数据")]
+    [Tooltip("默认/保底对话（当 conversations 为空或均未满足条件时使用）")]
     public DialogueSOs dialogueSO;
+    [Tooltip("条件对话列表（按阶段顺序排列，优先触发最后一个满足条件的对话）")]
+    public List<DialogueSOs> conversations = new List<DialogueSOs>();
 
     [Header("交互设置")]
     [Tooltip("Input Manager 中的交互按键名称（与 ShopKeeper 一致，默认为 Interact / E）")]
@@ -157,6 +161,28 @@ public class NPC_Talk : MonoBehaviour
         {
             Interact();
         }
+    }
+
+    public DialogueSOs GetDialogueToPlay()
+    {
+        if (conversations != null && conversations.Count > 0)
+        {
+            for (int i = conversations.Count - 1; i >= 0; i--)
+            {
+                DialogueSOs candidate = conversations[i];
+                if (candidate != null && candidate.IsConditionMet())
+                {
+                    return candidate;
+                }
+            }
+        }
+
+        if (dialogueSO != null && dialogueSO.IsConditionMet())
+        {
+            return dialogueSO;
+        }
+
+        return dialogueSO;
     }
 
     public void SetInteractTarget(Transform target)
